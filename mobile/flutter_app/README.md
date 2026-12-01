@@ -232,7 +232,7 @@ Review and accept the SDK licenses when prompted. The committed Cargokit plugin
 builds/bundles `libsanqi_mobile.so` automatically from the workspace crate; do not
 copy native libraries manually. It uses the stable Rust toolchain and the NDK
 selected by the app. Gradle and Cargo require network access on the first build.
-The bridge runtime and code generator are both pinned to FRB **2.12.0**. The
+The bridge runtime and code generator are both pinned to FRB **2.13.0**. The
 vendored Cargokit Gradle task uses `ExecOperations` for Gradle 9 compatibility;
 the pod builder normalizes Cargo's hyphenated package name to `sanqi_mobile`
 when naming the static library.
@@ -324,7 +324,7 @@ Generated files are committed so app users need no code generator. After a Rust
 API change, use matching versions:
 
 ```bash
-cargo install flutter_rust_bridge_codegen --version 2.12.0 --locked
+cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
 cargo install cargo-expand --locked
 cd mobile/flutter_app
 flutter pub get

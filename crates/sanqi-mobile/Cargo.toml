@@ -12,7 +12,7 @@ description = "Rust-owned mobile game sessions for the Sanqi Flutter application
 crate-type = ["cdylib", "staticlib", "rlib"]
 
 [dependencies]
-flutter_rust_bridge = "=2.12.0"
+flutter_rust_bridge = "=2.13.0"
 sanqi-core = { version = "0.1.2", path = "../sanqi-core" }
 sanqi-engine = { version = "0.1.2", path = "../sanqi-engine" }
 sanqi-render = { version = "0.1.2", path = "../sanqi-render" }
