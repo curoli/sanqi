@@ -317,6 +317,8 @@ On macOS, run the pure widget tests with
 `flutter test test/game_screen_test.dart`; the host `.so` test is Linux-specific.
 Physical iOS device builds need Apple signing; simulator builds do not. App Store
 release builds also need the appropriate Apple Developer account/provisioning.
+See [iOS releases](docs/ios-release.md) for building and optionally uploading a
+signed IPA with GitHub Actions from Linux.
 
 ## Regenerating the bridge
 
