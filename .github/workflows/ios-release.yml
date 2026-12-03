@@ -1,0 +1,112 @@
+name: iOS release
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'Positive build number, higher than the last uploaded build for this version'
+        required: true
+        type: string
+      upload:
+        description: 'Upload the signed IPA to App Store Connect'
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    environment: ios-release
+    defaults:
+      run:
+        shell: bash
+        working-directory: mobile/flutter_app
+    env:
+      SANQI_BUILD_NUMBER: ${{ inputs.build_number }}
+      SANQI_IOS_BUNDLE_ID: com.curoli.sanqi
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check release inputs and Xcode
+        run: |
+          [[ "$SANQI_BUILD_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]] || {
+            echo 'Use a positive build number of at most nine digits.' >&2
+            exit 1
+          }
+          xcodebuild -version
+          sdk_version=$(xcrun --sdk iphoneos --show-sdk-version)
+          [[ "${sdk_version%%.*}" -ge 26 ]]
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - name: Fetch Flutter dependencies
+        run: flutter pub get --enforce-lockfile
+      - name: Install distribution signing assets
+        env:
+          SANQI_IOS_CERTIFICATE_BASE64: ${{ secrets.SANQI_IOS_CERTIFICATE_BASE64 }}
+          SANQI_IOS_CERTIFICATE_PASSWORD: ${{ secrets.SANQI_IOS_CERTIFICATE_PASSWORD }}
+          SANQI_IOS_PROFILE_BASE64: ${{ secrets.SANQI_IOS_PROFILE_BASE64 }}
+        run: tool/prepare_ios_signing.sh
+      - name: Export signed IPA
+        run: |
+          tool/flutter_with_build_info.sh build ipa --release \
+            --build-number="$SANQI_BUILD_NUMBER" \
+            --export-options-plist="$RUNNER_TEMP/sanqi-ios/ExportOptions.plist"
+      - name: Verify IPA signature and metadata
+        run: |
+          shopt -s nullglob
+          ipas=(build/ios/ipa/*.ipa)
+          [[ ${#ipas[@]} -eq 1 ]]
+          ipa="${ipas[0]}"
+          ditto -x -k "$ipa" "$RUNNER_TEMP/sanqi-ios/verify"
+          apps=("$RUNNER_TEMP/sanqi-ios/verify/Payload/"*.app)
+          [[ ${#apps[@]} -eq 1 ]]
+          app="${apps[0]}"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          [[ -f "$app/embedded.mobileprovision" ]]
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" == "$SANQI_IOS_BUNDLE_ID" ]]
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Info.plist")" == "$SANQI_BUILD_NUMBER" ]]
+          printf 'SANQI_IPA=%s\n' "$ipa" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sanqi-ios-release
+          path: mobile/flutter_app/build/ios/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload to App Store Connect
+        if: inputs.upload
+        env:
+          SANQI_ASC_KEY_ID: ${{ secrets.SANQI_ASC_KEY_ID }}
+          SANQI_ASC_ISSUER_ID: ${{ secrets.SANQI_ASC_ISSUER_ID }}
+          SANQI_ASC_KEY_BASE64: ${{ secrets.SANQI_ASC_KEY_BASE64 }}
+        run: |
+          if [[ ! "$SANQI_ASC_KEY_ID" =~ ^[[:alnum:]]+$ || -z "$SANQI_ASC_ISSUER_ID" || -z "$SANQI_ASC_KEY_BASE64" ]]; then
+            echo 'Set all three SANQI_ASC_* secrets to upload.' >&2
+            exit 1
+          fi
+          umask 077
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          key="$HOME/.appstoreconnect/private_keys/AuthKey_${SANQI_ASC_KEY_ID}.p8"
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$SANQI_ASC_KEY_BASE64" | base64 -D > "$key"
+          xcrun altool --upload-app -f "$SANQI_IPA" -t ios \
+            --apiKey "$SANQI_ASC_KEY_ID" --apiIssuer "$SANQI_ASC_ISSUER_ID"
+      - name: Remove distribution signing assets
+        if: always()
+        run: |
+          signing_dir="$RUNNER_TEMP/sanqi-ios"
+          if [[ -f "$signing_dir/profile-uuid" ]]; then
+            profile_uuid=$(cat "$signing_dir/profile-uuid")
+            rm -f -- "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$profile_uuid.mobileprovision"
+          fi
+          if [[ -f "$signing_dir/signing.keychain-db" ]]; then
+            security delete-keychain "$signing_dir/signing.keychain-db"
+          fi
+          rm -rf -- "$signing_dir"
+          rm -f -- ios/Flutter/SanqiReleaseSigning.xcconfig
