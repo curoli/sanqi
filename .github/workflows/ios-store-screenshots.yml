@@ -1,0 +1,76 @@
+name: iOS Store Screenshots
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/ios-store-screenshots.yml
+      - mobile/flutter_app/integration_test/play_store_screenshots.dart
+      - mobile/flutter_app/test_driver/app_store_screenshots.dart
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture ${{ matrix.group }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: iphone-large
+            simulator: iPhone 17 Pro Max
+            width: 1320
+            height: 2868
+          - group: ipad-13
+            simulator: iPad Pro 13-inch (M5)
+            width: 2064
+            height: 2752
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - name: Boot the Apple simulator
+        env:
+          SANQI_SIMULATOR: ${{ matrix.simulator }}
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices booted
+          udid="$(xcrun simctl list devices available -j | python3 -c '
+          import json, os, sys
+          wanted = os.environ["SANQI_SIMULATOR"]
+          runtimes = json.load(sys.stdin)["devices"]
+          ios = (key for key in runtimes if ".iOS-" in key)
+          for runtime in sorted(ios, key=lambda x: tuple(map(int, x.split(".iOS-")[1].split("-"))), reverse=True):
+              for device in runtimes[runtime]:
+                  if device["name"] == wanted and device.get("isAvailable"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(f"Simulator not found: {wanted}")
+          ')"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          echo "SANQI_SIMULATOR_ID=$udid" >> "$GITHUB_ENV"
+      - name: Capture the four localized gameplay scenes
+        working-directory: mobile/flutter_app
+        env:
+          SANQI_SCREENSHOT_OUTPUT: ${{ runner.temp }}/sanqi-${{ matrix.group }}
+          SANQI_SCREENSHOT_WIDTH: ${{ matrix.width }}
+          SANQI_SCREENSHOT_HEIGHT: ${{ matrix.height }}
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter drive --debug -d "$SANQI_SIMULATOR_ID" \
+            --driver=test_driver/app_store_screenshots.dart \
+            --target=integration_test/play_store_screenshots.dart
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sanqi-app-store-${{ matrix.group }}
+          path: ${{ runner.temp }}/sanqi-${{ matrix.group }}
+          if-no-files-found: error

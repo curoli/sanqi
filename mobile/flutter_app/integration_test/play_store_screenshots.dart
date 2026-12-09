@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_app/app_language.dart';
 import 'package:flutter_app/app_skin.dart';
@@ -28,6 +30,21 @@ String _playTag(AppLanguage language) => switch (language) {
   AppLanguage.russian => 'ru-RU',
   AppLanguage.japanese => 'ja-JP',
 };
+
+// App Store Connect and Google Play use different storefront locale tags.
+String _appleTag(AppLanguage language) => switch (language) {
+  AppLanguage.arabic => 'ar-SA',
+  AppLanguage.chinese => 'zh-Hans',
+  AppLanguage.turkish => 'tr',
+  AppLanguage.hindi => 'hi',
+  AppLanguage.urdu => 'ur-PK',
+  AppLanguage.russian => 'ru',
+  AppLanguage.japanese => 'ja',
+  _ => _playTag(language),
+};
+
+String _storeTag(AppLanguage language) =>
+    Platform.isIOS ? _appleTag(language) : _playTag(language);
 
 enum _Scene {
   opening('01-opening', AppSkin.linen),
@@ -93,10 +110,12 @@ class _ScreenshotStore extends GameStore {
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('capture the Play Store screenshot set', (tester) async {
+  testWidgets('capture the store screenshot set', (tester) async {
     await RustLib.init();
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-    await binding.convertFlutterSurfaceToImage();
+    if (Platform.isAndroid) {
+      await binding.convertFlutterSurfaceToImage();
+    }
     try {
       for (final language in AppLanguage.values) {
         for (final scene in _Scene.values) {
@@ -149,7 +168,7 @@ void main() {
 
             await tester.pumpAndSettle();
             await binding.takeScreenshot(
-              '${_playTag(language)}/${scene.filename}',
+              '${_storeTag(language)}/${scene.filename}',
             );
           } finally {
             await tester.pumpWidget(const SizedBox());
