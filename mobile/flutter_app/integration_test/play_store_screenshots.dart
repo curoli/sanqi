@@ -110,6 +110,11 @@ class _ScreenshotStore extends GameStore {
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  final requestedLocales = const String.fromEnvironment(
+    'SANQI_SCREENSHOT_LOCALES',
+  );
+  final localeFilter = requestedLocales.split(',').toSet();
+
   testWidgets('capture the store screenshot set', (tester) async {
     await RustLib.init();
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -118,6 +123,11 @@ void main() {
     }
     try {
       for (final language in AppLanguage.values) {
+        if (Platform.isIOS &&
+            requestedLocales.isNotEmpty &&
+            !localeFilter.contains(_storeTag(language))) {
+          continue;
+        }
         for (final scene in _Scene.values) {
           final game = await createGame();
           try {

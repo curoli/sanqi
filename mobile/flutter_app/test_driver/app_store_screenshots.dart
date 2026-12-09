@@ -31,8 +31,13 @@ Future<void> main() async {
   final output = Directory(env['SANQI_SCREENSHOT_OUTPUT']!);
   final width = int.parse(env['SANQI_SCREENSHOT_WIDTH']!);
   final height = int.parse(env['SANQI_SCREENSHOT_HEIGHT']!);
+  final localeArg = env['SANQI_SCREENSHOT_LOCALES'] ?? '';
+  final locales = localeArg.isEmpty ? _locales : localeArg.split(',').toSet();
+  if (!_locales.containsAll(locales)) {
+    throw ArgumentError.value(localeArg, 'SANQI_SCREENSHOT_LOCALES');
+  }
   final expected = {
-    for (final locale in _locales)
+    for (final locale in locales)
       for (final scene in _scenes) '$locale/$scene',
   };
   final captured = <String>{};

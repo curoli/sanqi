@@ -24,10 +24,17 @@ jobs:
             simulator: iPhone 17 Pro Max
             width: 1320
             height: 2868
-          - group: ipad-13
+          # Limit the in-memory Flutter screenshot result on the iPad.
+          - group: ipad-13-a
             simulator: iPad Pro 13-inch (M5)
             width: 2064
             height: 2752
+            locales: en-US,de-DE,id,ar-SA,zh-Hans,es-ES,tr
+          - group: ipad-13-b
+            simulator: iPad Pro 13-inch (M5)
+            width: 2064
+            height: 2752
+            locales: hi,fr-FR,bn-BD,pt-PT,ur-PK,ru,ja
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -64,9 +71,11 @@ jobs:
           SANQI_SCREENSHOT_OUTPUT: ${{ runner.temp }}/sanqi-${{ matrix.group }}
           SANQI_SCREENSHOT_WIDTH: ${{ matrix.width }}
           SANQI_SCREENSHOT_HEIGHT: ${{ matrix.height }}
+          SANQI_SCREENSHOT_LOCALES: ${{ matrix.locales }}
         run: |
           flutter pub get --enforce-lockfile
           flutter drive --debug -d "$SANQI_SIMULATOR_ID" \
+            --dart-define="SANQI_SCREENSHOT_LOCALES=$SANQI_SCREENSHOT_LOCALES" \
             --driver=test_driver/app_store_screenshots.dart \
             --target=integration_test/play_store_screenshots.dart
       - uses: actions/upload-artifact@v7
