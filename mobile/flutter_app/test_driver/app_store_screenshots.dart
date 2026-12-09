@@ -29,7 +29,6 @@ const _scenes = {
 Future<void> main() async {
   final env = Platform.environment;
   final output = Directory(env['SANQI_SCREENSHOT_OUTPUT']!);
-  final simulator = env['SANQI_SIMULATOR_ID']!;
   final width = int.parse(env['SANQI_SCREENSHOT_WIDTH']!);
   final height = int.parse(env['SANQI_SCREENSHOT_HEIGHT']!);
   final expected = {
@@ -46,19 +45,28 @@ Future<void> main() async {
       if (bytes.isEmpty) return false;
       final file = File('${output.path}/$name.jpg');
       await file.parent.create(recursive: true);
-      // The Flutter screenshot signals that the verified scene has rendered.
-      // Capture the complete simulator display, including the status bar.
-      final screenshot = await Process.run('xcrun', [
-        'simctl',
-        'io',
-        simulator,
-        'screenshot',
-        '--type=jpeg',
-        file.path,
-      ]);
-      if (screenshot.exitCode != 0) {
-        stderr.writeln(screenshot.stderr);
-        return false;
+      // Use the bytes captured during the verified test frame. The host
+      // callback can run after Flutter has replaced it with "Test finished".
+      final source = File('${output.path}/$name.png');
+      await source.writeAsBytes(bytes);
+      try {
+        final conversion = await Process.run('sips', [
+          '-s',
+          'format',
+          'jpeg',
+          '-s',
+          'formatOptions',
+          'best',
+          source.path,
+          '--out',
+          file.path,
+        ]);
+        if (conversion.exitCode != 0) {
+          stderr.writeln(conversion.stderr);
+          return false;
+        }
+      } finally {
+        await source.delete();
       }
       final size = await Process.run('sips', [
         '-g',
