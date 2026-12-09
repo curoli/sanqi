@@ -56,7 +56,7 @@ jobs:
           sys.exit(f"Simulator not found: {wanted}")
           ')"
           xcrun simctl bootstatus "$udid" -b
-          xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
           echo "SANQI_SIMULATOR_ID=$udid" >> "$GITHUB_ENV"
       - name: Capture the four localized gameplay scenes
         working-directory: mobile/flutter_app
