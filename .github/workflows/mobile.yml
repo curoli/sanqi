@@ -25,7 +25,7 @@ jobs:
           channel: stable
           cache: true
       - name: Build host bridge
-        run: cargo build -p sanqi-mobile --locked
+        run: cargo build -p xieqi-mobile --locked
       - name: Fetch Flutter dependencies
         working-directory: mobile/flutter_app
         run: flutter pub get --enforce-lockfile
@@ -49,11 +49,11 @@ jobs:
         run: tool/flutter_with_build_info.sh build apk --debug --target-platform android-arm64
       - name: Verify bundled Rust library
         working-directory: mobile/flutter_app
-        run: python3 -c "import zipfile; assert 'lib/arm64-v8a/libsanqi_mobile.so' in zipfile.ZipFile('build/app/outputs/flutter-apk/app-debug.apk').namelist()"
+        run: python3 -c "import zipfile; assert 'lib/arm64-v8a/libxieqi_mobile.so' in zipfile.ZipFile('build/app/outputs/flutter-apk/app-debug.apk').namelist()"
       - uses: actions/upload-artifact@v7
         if: success()
         with:
-          name: sanqi-android-debug
+          name: xieqi-android-debug
           path: mobile/flutter_app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
 

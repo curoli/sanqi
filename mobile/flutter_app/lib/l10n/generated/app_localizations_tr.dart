@@ -17,7 +17,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language => 'Dil';
 
   @override
-  String get logoLabel => 'Sanqi logosu';
+  String get logoLabel => 'Xieqi logosu';
 
   @override
   String get humanHuman => 'İnsan – İnsan';
@@ -118,7 +118,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String openError(String error) {
-    return 'Sanqi açılamadı: $error';
+    return 'Xieqi açılamadı: $error';
   }
 
   @override
@@ -150,10 +150,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get about => 'Hakkında';
 
   @override
-  String get aboutTitle => 'Sanqi hakkında';
+  String get aboutTitle => 'Xieqi hakkında';
 
   @override
-  String get pronunciation => 'Yaklaşık “san çi” diye okunur (Sānqí).';
+  String get pronunciation => 'Yaklaşık “şye çi” diye okunur (Xiéqí).';
 
   @override
   String get slogan => 'Taşların birlikte çalışması gereken masa oyunu.';

@@ -50,13 +50,13 @@ jobs:
           target: ${{ matrix.platform.target }}
           manylinux: "2_28"
           args: >-
-            --release --locked --manifest-path crates/sanqi-python/Cargo.toml
+            --release --locked --manifest-path crates/xieqi-python/Cargo.toml
             --interpreter ${{ runner.os == 'Windows' && 'python' || format('python{0}', matrix.python-version) }} --out dist
 
       - name: Install and test wheel
         run: |
-          python -m pip install --no-index --find-links dist sanqi-python
-          python -m unittest discover -s crates/sanqi-python/tests
+          python -m pip install --no-index --find-links dist xieqi-python
+          python -m unittest discover -s crates/xieqi-python/tests
 
       - name: Upload wheel
         uses: actions/upload-artifact@v7

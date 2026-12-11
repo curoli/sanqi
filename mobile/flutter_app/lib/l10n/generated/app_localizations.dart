@@ -135,7 +135,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoLabel.
   ///
   /// In en, this message translates to:
-  /// **'Sanqi logo'**
+  /// **'Xieqi logo'**
   String get logoLabel;
 
   /// No description provided for @humanHuman.
@@ -321,7 +321,7 @@ abstract class AppLocalizations {
   /// No description provided for @openError.
   ///
   /// In en, this message translates to:
-  /// **'Could not open Sanqi: {error}'**
+  /// **'Could not open Xieqi: {error}'**
   String openError(String error);
 
   /// No description provided for @computerError.
@@ -363,13 +363,13 @@ abstract class AppLocalizations {
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
-  /// **'About Sanqi'**
+  /// **'About Xieqi'**
   String get aboutTitle;
 
   /// No description provided for @pronunciation.
   ///
   /// In en, this message translates to:
-  /// **'Pronounced “sun chee” (Sānqí).'**
+  /// **'Pronounced “shyeh chee” (Xiéqí).'**
   String get pronunciation;
 
   /// No description provided for @slogan.

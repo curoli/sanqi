@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-for name in SANQI_IOS_CERTIFICATE_BASE64 SANQI_IOS_CERTIFICATE_PASSWORD SANQI_IOS_PROFILE_BASE64; do
+for name in XIEQI_IOS_CERTIFICATE_BASE64 XIEQI_IOS_CERTIFICATE_PASSWORD XIEQI_IOS_PROFILE_BASE64; do
   if [[ -z "${!name:-}" ]]; then
     echo "Missing signing secret: $name" >&2
     exit 1
@@ -9,13 +9,13 @@ for name in SANQI_IOS_CERTIFICATE_BASE64 SANQI_IOS_CERTIFICATE_PASSWORD SANQI_IO
 done
 
 umask 077
-signing_dir="$RUNNER_TEMP/sanqi-ios"
+signing_dir="$RUNNER_TEMP/xieqi-ios"
 mkdir -p "$signing_dir"
-printf '%s' "$SANQI_IOS_CERTIFICATE_BASE64" | base64 -D > "$signing_dir/distribution.p12"
-printf '%s' "$SANQI_IOS_PROFILE_BASE64" | base64 -D > "$signing_dir/profile.mobileprovision"
+printf '%s' "$XIEQI_IOS_CERTIFICATE_BASE64" | base64 -D > "$signing_dir/distribution.p12"
+printf '%s' "$XIEQI_IOS_PROFILE_BASE64" | base64 -D > "$signing_dir/profile.mobileprovision"
 security cms -D -i "$signing_dir/profile.mobileprovision" > "$signing_dir/profile.plist"
 
-python3 - "$signing_dir" "$SANQI_IOS_BUNDLE_ID" <<'PY'
+python3 - "$signing_dir" "$XIEQI_IOS_BUNDLE_ID" <<'PY'
 import plistlib
 import re
 import sys
@@ -40,7 +40,7 @@ if (
     sys.exit(f"Expected an App Store distribution profile for {bundle_id}.")
 
 (directory / "profile-uuid").write_text(uuid)
-Path("ios/Flutter/SanqiReleaseSigning.xcconfig").write_text(
+Path("ios/Flutter/XieqiReleaseSigning.xcconfig").write_text(
     f"DEVELOPMENT_TEAM[sdk=iphoneos*] = {team}\n"
     "CODE_SIGN_STYLE[sdk=iphoneos*] = Manual\n"
     "CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution\n"
@@ -70,7 +70,7 @@ security set-keychain-settings "$keychain"
 security unlock-keychain -p "$keychain_password" "$keychain"
 security list-keychains -d user -s "$keychain"
 security import "$signing_dir/distribution.p12" -k "$keychain" \
-  -P "$SANQI_IOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+  -P "$XIEQI_IOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
 security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" > /dev/null
 if ! security find-identity -v -p codesigning "$keychain" | grep -F 'Apple Distribution:' > /dev/null; then
   echo 'No valid Apple Distribution signing identity in the imported certificate.' >&2

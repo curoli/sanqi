@@ -17,7 +17,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get language => 'Bahasa';
 
   @override
-  String get logoLabel => 'Logo Sanqi';
+  String get logoLabel => 'Logo Xieqi';
 
   @override
   String get humanHuman => 'Manusia vs Manusia';
@@ -118,7 +118,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String openError(String error) {
-    return 'Tidak dapat membuka Sanqi: $error';
+    return 'Tidak dapat membuka Xieqi: $error';
   }
 
   @override
@@ -150,10 +150,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get about => 'Tentang';
 
   @override
-  String get aboutTitle => 'Tentang Sanqi';
+  String get aboutTitle => 'Tentang Xieqi';
 
   @override
-  String get pronunciation => 'Dilafalkan kira-kira “san chi” (Sānqí).';
+  String get pronunciation => 'Dilafalkan kira-kira “shie chi” (Xiéqí).';
 
   @override
   String get slogan =>

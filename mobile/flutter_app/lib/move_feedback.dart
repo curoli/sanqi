@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _audio = MethodChannel('com.curoli.sanqi/move_feedback');
+const _audio = MethodChannel('ai.fiverays.xieqi/move_feedback');
 
 enum MoveFeedback {
   off(sound: false, vibration: false),

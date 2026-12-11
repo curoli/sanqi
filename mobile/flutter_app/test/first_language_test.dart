@@ -69,7 +69,7 @@ void main() {
         final store = ControlledRestoreStore();
         var games = 0;
         await tester.pumpWidget(
-          SanqiApp(
+          XieqiApp(
             createService: () async {
               games++;
               return FakeService();
@@ -183,7 +183,7 @@ void main() {
         return FakeService();
       }
 
-      await tester.pumpWidget(SanqiApp(createService: create, store: store));
+      await tester.pumpWidget(XieqiApp(createService: create, store: store));
       await tester.pumpAndSettle();
       final picker = tester.widget<LanguagePicker>(
         find.byKey(const Key('first-language-choice')),
@@ -199,7 +199,7 @@ void main() {
       expect(find.text('New Game'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       tester.platformDispatcher.localesTestValue = [const Locale('ja')];
-      await tester.pumpWidget(SanqiApp(createService: create, store: store));
+      await tester.pumpWidget(XieqiApp(createService: create, store: store));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('first-language-choice')), findsNothing);
       expect(find.text('New Game'), findsOneWidget);
@@ -216,7 +216,7 @@ void main() {
       ];
       final store = NewInstallStore();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       expect(find.byType(LanguagePicker), findsNothing);
@@ -225,7 +225,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       tester.platformDispatcher.localesTestValue = [const Locale('ja')];
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       expect(
@@ -241,7 +241,7 @@ void main() {
     (tester) async {
       final waiting = WaitingLanguageStore();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: waiting),
+        XieqiApp(createService: () async => FakeService(), store: waiting),
       );
       await tester.pumpAndSettle();
       await select(tester, AppLanguage.english);
@@ -256,7 +256,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       final failing = NewInstallStore()..failNextWrite = true;
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: failing),
+        XieqiApp(createService: () async => FakeService(), store: failing),
       );
       await tester.pumpAndSettle();
       await select(tester, AppLanguage.english);
@@ -283,7 +283,7 @@ void main() {
       tester.platformDispatcher.localesTestValue = [Locale(language.code)];
       final store = NewInstallStore();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('first-language-choice')), findsNothing);
@@ -303,7 +303,7 @@ void main() {
     (tester) async {
       final store = SkinStore()..code = null;
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       final l = AppLocalizations.of(

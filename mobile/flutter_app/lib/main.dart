@@ -27,7 +27,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   registerSkinFontLicenses();
   runApp(
-    SanqiApp(
+    XieqiApp(
       createService: () async {
         await RustLib.init();
         return RustGameService(await createGame());
@@ -37,17 +37,17 @@ void main() {
   );
 }
 
-class SanqiApp extends StatefulWidget {
-  const SanqiApp({super.key, required this.createService, required this.store});
+class XieqiApp extends StatefulWidget {
+  const XieqiApp({super.key, required this.createService, required this.store});
 
   final Future<GameService> Function() createService;
   final GameStore store;
 
   @override
-  State<SanqiApp> createState() => _SanqiAppState();
+  State<XieqiApp> createState() => _XieqiAppState();
 }
 
-class _SanqiAppState extends State<SanqiApp> {
+class _XieqiAppState extends State<XieqiApp> {
   AppSkin _skin = AppSkin.linen;
   bool _skinChosen = false;
   Future<void> _skinWrites = Future.value();
@@ -175,7 +175,7 @@ class _SanqiAppState extends State<SanqiApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Sanqi',
+    title: 'Xieqi',
     debugShowCheckedModeBanner: false,
     locale: _locale,
     // Use delegates matching our UI packages rather than the SDK's legacy types.
@@ -199,7 +199,7 @@ class _SanqiAppState extends State<SanqiApp> {
       child: child!,
     ),
     home: !_languageReady
-        ? const Scaffold(body: Center(child: Text('Sanqi')))
+        ? const Scaffold(body: Center(child: Text('Xieqi')))
         : _needsLanguageChoice
         ? Builder(
             builder: (context) => Scaffold(
@@ -690,7 +690,7 @@ class _GameScreenState extends State<GameScreen> {
               child: Row(
                 children: [
                   SvgPicture.asset(
-                    'assets/branding/sanqi-logo.svg',
+                    'assets/branding/xieqi-logo.svg',
                     width: 30,
                     height: 30,
                     semanticsLabel: _l.logoLabel,
@@ -698,7 +698,7 @@ class _GameScreenState extends State<GameScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Sanqi',
+                      'Xieqi',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleLarge,
@@ -863,7 +863,7 @@ class _GameScreenState extends State<GameScreen> {
                   _l.about,
                   () => showDialog<void>(
                     context: context,
-                    builder: (_) => const SanqiAboutDialog(),
+                    builder: (_) => const XieqiAboutDialog(),
                   ),
                 ),
                 if (view.computerBoth)
@@ -991,11 +991,11 @@ class _GameScreenState extends State<GameScreen> {
                   leading: Padding(
                     padding: const EdgeInsets.all(8),
                     child: SvgPicture.asset(
-                      'assets/branding/sanqi-logo.svg',
+                      'assets/branding/xieqi-logo.svg',
                       semanticsLabel: _l.logoLabel,
                     ),
                   ),
-                  title: const Text('Sanqi'),
+                  title: const Text('Xieqi'),
                   actions: [_languageSelector(), _skinSelector()],
                 ),
           body: CustomPaint(
@@ -1053,7 +1053,7 @@ class _GameScreenState extends State<GameScreen> {
                               final board = SizedBox(
                                 width: side,
                                 height: side,
-                                child: SanqiBoard(
+                                child: XieqiBoard(
                                   view: view,
                                   enabled:
                                       !_busy &&

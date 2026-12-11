@@ -17,7 +17,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get logoLabel => '三棋标志';
+  String get logoLabel => '协棋标志';
 
   @override
   String get humanHuman => '玩家对玩家';
@@ -115,7 +115,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String openError(String error) {
-    return '无法打开三棋：$error';
+    return '无法打开协棋：$error';
   }
 
   @override
@@ -147,10 +147,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get about => '关于';
 
   @override
-  String get aboutTitle => '关于三棋 Sanqi';
+  String get aboutTitle => '关于协棋 Xieqi';
 
   @override
-  String get pronunciation => '三棋，读作 Sānqí。';
+  String get pronunciation => '协棋，读作 Xiéqí。';
 
   @override
   String get slogan => '棋子必须协作的棋盘游戏。';

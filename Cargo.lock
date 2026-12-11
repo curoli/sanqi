@@ -635,50 +635,50 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "sanqi-cli"
+name = "xieqi-cli"
 version = "0.1.2"
 dependencies = [
- "sanqi-core",
- "sanqi-engine",
- "sanqi-render",
+ "xieqi-core",
+ "xieqi-engine",
+ "xieqi-render",
 ]
 
 [[package]]
-name = "sanqi-core"
+name = "xieqi-core"
 version = "0.1.2"
 
 [[package]]
-name = "sanqi-engine"
+name = "xieqi-engine"
 version = "0.1.2"
 dependencies = [
- "sanqi-core",
+ "xieqi-core",
 ]
 
 [[package]]
-name = "sanqi-mobile"
+name = "xieqi-mobile"
 version = "0.1.2"
 dependencies = [
  "flutter_rust_bridge",
- "sanqi-core",
- "sanqi-engine",
- "sanqi-render",
+ "xieqi-core",
+ "xieqi-engine",
+ "xieqi-render",
 ]
 
 [[package]]
-name = "sanqi-python"
+name = "xieqi-python"
 version = "0.1.2"
 dependencies = [
  "pyo3",
- "sanqi-core",
- "sanqi-engine",
- "sanqi-render",
+ "xieqi-core",
+ "xieqi-engine",
+ "xieqi-render",
 ]
 
 [[package]]
-name = "sanqi-render"
+name = "xieqi-render"
 version = "0.1.2"
 dependencies = [
- "sanqi-core",
+ "xieqi-core",
 ]
 
 [[package]]

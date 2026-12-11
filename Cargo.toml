@@ -1,11 +1,11 @@
 [workspace]
 members = [
-    "crates/sanqi-cli",
-    "crates/sanqi-core",
-    "crates/sanqi-engine",
-    "crates/sanqi-render",
-    "crates/sanqi-python",
-    "crates/sanqi-mobile",
+    "crates/xieqi-cli",
+    "crates/xieqi-core",
+    "crates/xieqi-engine",
+    "crates/xieqi-render",
+    "crates/xieqi-python",
+    "crates/xieqi-mobile",
 ]
 resolver = "2"
 
@@ -13,7 +13,7 @@ resolver = "2"
 edition = "2024"
 license = "MIT"
 version = "0.1.2"
-repository = "https://github.com/curoli/sanqi"
+repository = "https://github.com/curoli/xieqi"
 rust-version = "1.88"
 
 [workspace.lints.clippy]

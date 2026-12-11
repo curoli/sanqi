@@ -13,11 +13,11 @@ class SettingsBackup {
   final AppSkin skin;
   String encode() => const JsonEncoder.withIndent(
     '  ',
-  ).convert({'sanqiSettings': 1, 'language': language.code, 'skin': skin.name});
+  ).convert({'xieqiSettings': 1, 'language': language.code, 'skin': skin.name});
   static SettingsBackup decode(String text) {
     final data = jsonDecode(text);
     if (data is! Map<String, dynamic> ||
-        data['sanqiSettings'] != 1 ||
+        data['xieqiSettings'] != 1 ||
         data['language'] is! String ||
         data['skin'] is! String) {
       throw const FormatException();

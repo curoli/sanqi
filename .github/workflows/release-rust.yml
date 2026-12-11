@@ -15,7 +15,7 @@ jobs:
 
   publish:
     needs: security
-    name: Publish sanqi-core, sanqi-engine, sanqi-render
+    name: Publish xieqi-core, xieqi-engine, xieqi-render
     runs-on: ubuntu-latest
     environment:
       name: crates-io
@@ -45,23 +45,23 @@ jobs:
       - name: Run tests
         run: cargo test --workspace --locked
 
-      - name: Publish sanqi-core
-        run: cargo publish -p sanqi-core --locked
+      - name: Publish xieqi-core
+        run: cargo publish -p xieqi-core --locked
 
-      - name: Publish sanqi-engine
+      - name: Publish xieqi-engine
         run: |
           for attempt in 1 2 3 4 5 6; do
-            cargo publish -p sanqi-engine --locked && exit 0
-            echo "sanqi-engine publish attempt ${attempt} failed; waiting for index propagation"
+            cargo publish -p xieqi-engine --locked && exit 0
+            echo "xieqi-engine publish attempt ${attempt} failed; waiting for index propagation"
             sleep 20
           done
           exit 1
 
-      - name: Publish sanqi-render
+      - name: Publish xieqi-render
         run: |
           for attempt in 1 2 3 4 5 6; do
-            cargo publish -p sanqi-render --locked && exit 0
-            echo "sanqi-render publish attempt ${attempt} failed; waiting for index propagation"
+            cargo publish -p xieqi-render --locked && exit 0
+            echo "xieqi-render publish attempt ${attempt} failed; waiting for index propagation"
             sleep 20
           done
           exit 1
