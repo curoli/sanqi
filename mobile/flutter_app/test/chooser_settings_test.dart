@@ -34,11 +34,23 @@ void main() {
       '{}',
       '[]',
       '{"xieqiSettings":2,"language":"en","skin":"linen"}',
+      '{"sanqiSettings":2,"language":"en","skin":"linen"}',
+      '{"xieqiSettings":2,"sanqiSettings":1,"language":"en","skin":"linen"}',
       '{"xieqiSettings":1,"language":"xx","skin":"linen"}',
       '{"xieqiSettings":1,"language":"en","skin":3}',
     ]) {
       expect(() => SettingsBackup.decode(bad), throwsFormatException);
     }
+  });
+
+  test('restores a pre-rename settings backup', () {
+    final backup = SettingsBackup.decode(
+      '{"sanqiSettings":1,"language":"de","skin":"sakura"}',
+    );
+    expect(backup.language, AppLanguage.german);
+    expect(backup.skin, AppSkin.sakura);
+    expect(backup.encode(), contains('"xieqiSettings": 1'));
+    expect(backup.encode(), isNot(contains('sanqiSettings')));
   });
 
   testWidgets('both choosers indicate and scroll choices above and below', (

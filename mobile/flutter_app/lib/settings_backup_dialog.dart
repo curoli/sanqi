@@ -17,7 +17,8 @@ class SettingsBackup {
   static SettingsBackup decode(String text) {
     final data = jsonDecode(text);
     if (data is! Map<String, dynamic> ||
-        data['xieqiSettings'] != 1 ||
+        // Keep backups from the previous app readable after the rename.
+        (data['xieqiSettings'] ?? data['sanqiSettings']) != 1 ||
         data['language'] is! String ||
         data['skin'] is! String) {
       throw const FormatException();
