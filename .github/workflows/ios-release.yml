@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: xcode-27
     environment: ios-release
     defaults:
       run:
@@ -36,7 +36,11 @@ jobs:
           }
           xcodebuild -version
           sdk_version=$(xcrun --sdk iphoneos --show-sdk-version)
-          [[ "${sdk_version%%.*}" -ge 26 ]]
+          printf 'iOS SDK: %s\n' "$sdk_version"
+          if ! [[ "${sdk_version%%.*}" =~ ^[0-9]+$ && "${sdk_version%%.*}" -ge 27 ]]; then
+            echo 'The iOS release requires the iOS 27 SDK or later.' >&2
+            exit 1
+          fi
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
@@ -73,6 +77,12 @@ jobs:
           [[ -f "$app/embedded.mobileprovision" ]]
           [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" == "$XIEQI_IOS_BUNDLE_ID" ]]
           [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Info.plist")" == "$XIEQI_BUILD_NUMBER" ]]
+          sdk_name=$(/usr/libexec/PlistBuddy -c 'Print DTSDKName' "$app/Info.plist")
+          printf 'IPA SDK: %s\n' "$sdk_name"
+          if ! [[ "$sdk_name" =~ ^iphoneos([0-9]+)(\.[0-9]+)*$ && "${BASH_REMATCH[1]}" -ge 27 ]]; then
+            echo 'The signed IPA was not built with the iOS 27 SDK or later.' >&2
+            exit 1
+          fi
           printf 'XIEQI_IPA=%s\n' "$ipa" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v7
         with:
