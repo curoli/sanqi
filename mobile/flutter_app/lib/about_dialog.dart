@@ -10,8 +10,8 @@ import 'l10n/generated/app_localizations.dart';
 Future<bool> _openInBrowser(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
-class SanqiAboutDialog extends StatefulWidget {
-  const SanqiAboutDialog({
+class XieqiAboutDialog extends StatefulWidget {
+  const XieqiAboutDialog({
     super.key,
     this.buildInfo = const AppBuildInfo(),
     this.openLink = _openInBrowser,
@@ -21,10 +21,10 @@ class SanqiAboutDialog extends StatefulWidget {
   final Future<bool> Function(Uri) openLink;
 
   @override
-  State<SanqiAboutDialog> createState() => _SanqiAboutDialogState();
+  State<XieqiAboutDialog> createState() => _XieqiAboutDialogState();
 }
 
-class _SanqiAboutDialogState extends State<SanqiAboutDialog> {
+class _XieqiAboutDialogState extends State<XieqiAboutDialog> {
   final _scrollController = ScrollController();
   bool _moreBelow = false;
   Uri? _failedLink;
@@ -63,10 +63,10 @@ class _SanqiAboutDialogState extends State<SanqiAboutDialog> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final language = AppLanguage.fromCode(l.localeName) ?? AppLanguage.english;
-    final repository = Uri.https('github.com', '/curoli/sanqi');
+    final repository = Uri.https('github.com', '/curoli/xieqi');
     final rules = Uri.https(
       'github.com',
-      '/curoli/sanqi/blob/main/docs/rules/sanqi-${language.code}.md',
+      '/curoli/xieqi/blob/main/docs/rules/xieqi-${language.code}.md',
     );
     return AlertDialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -74,7 +74,7 @@ class _SanqiAboutDialogState extends State<SanqiAboutDialog> {
       title: Row(
         children: [
           SvgPicture.asset(
-            'assets/branding/sanqi-logo.svg',
+            'assets/branding/xieqi-logo.svg',
             width: 40,
             height: 40,
             semanticsLabel: l.logoLabel,

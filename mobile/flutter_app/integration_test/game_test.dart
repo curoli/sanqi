@@ -26,7 +26,7 @@ void main() {
     final move = (await game.view()).legalMoves.first;
     final store = DeviceTestStore();
     await tester.pumpWidget(
-      SanqiApp(createService: () async => RustGameService(game), store: store),
+      XieqiApp(createService: () async => RustGameService(game), store: store),
     );
     await tester.pumpAndSettle();
     final strings = AppLocalizations.of(

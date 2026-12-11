@@ -71,8 +71,8 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-        stem: 'sanqi_mobile',
-        ioDirectory: '../../crates/sanqi-mobile/target/release/',
+        stem: 'xieqi_mobile',
+        ioDirectory: '../../crates/xieqi-mobile/target/release/',
         webPrefix: 'pkg/',
         wasmBindgenName: 'wasm_bindgen',
       );

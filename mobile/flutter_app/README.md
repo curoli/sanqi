@@ -1,6 +1,6 @@
-# Sanqi mobile prototype
+# Xieqi mobile prototype
 
-Human and computer Sanqi for Android (API 24+) and iOS (15+). This is a
+Human and computer Xieqi for Android (API 24+) and iOS (15+). This is a
 development prototype; it has not been published to the stores. There are no accounts,
 networking or multiplayer services.
 
@@ -34,7 +34,7 @@ choices above and below the viewport. Cues disappear at the corresponding end
 and update after scrolling or rotation. They open at the current selection.
 
 Both chooser headers have a **Back up settings** button (save icon). Copy the
-backup text into a note or file **outside Sanqi before uninstalling**. After
+backup text into a note or file **outside Xieqi before uninstalling**. After
 reinstalling, open that dialog, paste the saved text, and choose Restore. The
 portable, versioned backup contains only the language code and skin ID; it
 does not contain the game. Use Save / restore separately for game movetext.
@@ -51,7 +51,7 @@ update is rejected, copy settings and movetext before uninstalling. For stable s
 [Signed Android releases](docs/android-release.md).
 
 **About** opens the app information dialog in the selected language. It shows
-Sanqi's pronunciation, the cooperation slogan, the author Oliver A Rübenacker,
+Xieqi's pronunciation, the cooperation slogan, the author Oliver A Rübenacker,
 the UTC build date and full Git commit, and links to this repository and the
 rules in the current language. Links open in the system browser; if opening a
 link fails, its address remains available to copy. Opening About leaves the
@@ -100,7 +100,7 @@ Use the game-mode dropdown: **Human vs Human**, **Human vs Computer**,
 **Computer vs human**, or **Computer vs Computer**. The first player is White;
 the second is Black. Changing mode starts a new game. The computer moves first
 when you play Black. The board always keeps White at the bottom.
-Computer search uses `sanqi-engine` iterative deepening through the asynchronous
+Computer search uses `xieqi-engine` iterative deepening through the asynchronous
 Rust bridge, with a thinking indicator. In a computer game, open the speedometer
 menu beside the mode selector to choose Standard (up to 600 ms, depth 6),
 Strong (2 seconds, depth 8), or Expert (5 seconds, depth 10). Standard is the
@@ -152,10 +152,10 @@ game intact. Storage errors are displayed; play can continue in memory.
 
 ## Architecture
 
-`sanqi-core::Game` in `crates/sanqi-mobile` is authoritative. Flutter holds an
+`xieqi-core::Game` in `crates/xieqi-mobile` is authoritative. Flutter holds an
 opaque Rust session handle and a read-only `GameView`, not a second board/rules
 implementation. Rust computes legal moves, applies `Game::play`, queries
-supporting pivots, renders SVG via `sanqi-render`, and parses/serializes movetext.
+supporting pivots, renders SVG via `xieqi-render`, and parses/serializes movetext.
 Undo replays the retained moves into a new `Game` (O(n), suitable for this MVP).
 
 The board is always square. Its SVG fills exactly the gesture rectangle with no
@@ -195,7 +195,7 @@ From the repository root:
 
 ```bash
 cargo test --workspace --locked
-cargo build -p sanqi-mobile --locked
+cargo build -p xieqi-mobile --locked
 cd mobile/flutter_app
 flutter pub get --enforce-lockfile
 flutter analyze
@@ -203,7 +203,7 @@ flutter test
 ```
 
 `test/native_bridge_test.dart` loads the host Linux shared library from
-`../../target/debug/libsanqi_mobile.so`. Build it first. Widget tests use a fake
+`../../target/debug/libxieqi_mobile.so`. Build it first. Widget tests use a fake
 service only to test interaction/layout; the native bridge test exercises the
 real generated Dart/Rust API. Linux desktop application support is not part of
 this phase.
@@ -229,12 +229,12 @@ flutter doctor -v
 ```
 
 Review and accept the SDK licenses when prompted. The committed Cargokit plugin
-builds/bundles `libsanqi_mobile.so` automatically from the workspace crate; do not
+builds/bundles `libxieqi_mobile.so` automatically from the workspace crate; do not
 copy native libraries manually. It uses the stable Rust toolchain and the NDK
 selected by the app. Gradle and Cargo require network access on the first build.
 The bridge runtime and code generator are both pinned to FRB **2.13.0**. The
 vendored Cargokit Gradle task uses `ExecOperations` for Gradle 9 compatibility;
-the pod builder normalizes Cargo's hyphenated package name to `sanqi_mobile`
+the pod builder normalizes Cargo's hyphenated package name to `xieqi_mobile`
 when naming the static library.
 
 Enable Developer options and USB debugging on the phone, connect it, and accept
@@ -252,8 +252,8 @@ tool/flutter_with_build_info.sh build apk --debug --target-platform android-arm6
 
 The debug APK is `build/app/outputs/flutter-apk/app-debug.apk`. Install it with
 `adb install -r build/app/outputs/flutter-apk/app-debug.apk`. Android installs debug builds as
-`com.curoli.sanqi.dev`, with a DEV badge on the launcher icon and a debug label
-in About. Release builds use `com.curoli.sanqi`. Both can be installed together
+`ai.fiverays.xieqi.dev`, with a DEV badge on the launcher icon and a debug label
+in About. Release builds use `ai.fiverays.xieqi`. Both can be installed together
 and have separate app data. An Android emulator
 also works; choose an ABI matching the Rust target (x86_64 or arm64). No physical
 device is required for widget/host bridge tests. For signed release APKs, Play app bundles, and the private upload-key setup, see
@@ -266,8 +266,8 @@ The wrapper accepts the usual Flutter arguments and works from any directory;
 it requires Bash, Git, and Flutter on PATH. It appends `-dirty` to the commit
 when tracked files differ from HEAD. Both Android and iOS CI builds use it.
 Direct `flutter build`/`flutter run` calls still work, but show “Not recorded
-for this build” unless supplied with `--dart-define=SANQI_BUILD_DATE=...` and
-`--dart-define=SANQI_GIT_COMMIT=...`. The app never substitutes its launch time
+for this build” unless supplied with `--dart-define=XIEQI_BUILD_DATE=...` and
+`--dart-define=XIEQI_GIT_COMMIT=...`. The app never substitutes its launch time
 for a missing build date.
 
 Manual device checklist:
@@ -334,7 +334,7 @@ flutter_rust_bridge_codegen generate --stop-on-error
 dart format lib test integration_test
 ```
 
-The config points at `../../crates/sanqi-mobile`; do not create a duplicate Rust
+The config points at `../../crates/xieqi-mobile`; do not create a duplicate Rust
 crate under this app. `rust_builder` is only native build glue. Retain the
 vendored Cargokit license. Existing CLI/Python APIs are unchanged.
 
@@ -388,6 +388,6 @@ example, `en-US`, `de-DE`, or `ja-JP`) contains:
 - `04-game-over.png` — a completed game in Midnight
 
 The runner uses fixed Rust game records and a temporary settings store. It
-installs as `com.curoli.sanqi.dev`, so the Google Play installation and its
+installs as `ai.fiverays.xieqi.dev`, so the Google Play installation and its
 data stay separate. The capture installs a screenshot build over a compatible
 existing debug build. Run your usual debug build again when you want to use it.

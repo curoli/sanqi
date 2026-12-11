@@ -1,0 +1,21 @@
+[package]
+name = "xieqi-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Search and evaluation engine for the Xieqi board game"
+readme = "README.md"
+keywords = ["board-game", "engine", "xieqi", "search"]
+categories = ["game-engines"]
+
+[lib]
+name = "xieqi_engine"
+path = "src/lib.rs"
+
+[dependencies]
+xieqi-core = { version = "0.1.2", path = "../xieqi-core" }
+
+[lints]
+workspace = true

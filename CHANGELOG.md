@@ -39,11 +39,11 @@ Versioning.
 - Warm geometric mobile background, a bordered control panel, and tinted controls.
 - Responsive mobile layout without scrolling, cycling example moves, recent-move
   display, and Computer vs Computer play with pause/resume.
-- Four-square Sanqi logo with outlined 三棋 characters and contrasting game
+- Four-square Xieqi logo with outlined 协棋 characters and contrasting game
   pieces, used for Android/iOS icons, native launch screens, app header, and README.
 - Mobile computer opponent with a choice of color, asynchronous time-bounded
   search, thinking/retry UI, saved mode, stale-result protection, and round undo.
-- Private `sanqi-mobile` crate with Rust-owned local game sessions through
+- Private `xieqi-mobile` crate with Rust-owned local game sessions through
   Flutter Rust Bridge v2, leaving the existing crate APIs unchanged.
 - Android/iOS Flutter prototype with the Rust SVG board, legal move selection,
   supporting-pair and pivot previews, New Game, Undo, and movetext persistence.
@@ -88,12 +88,12 @@ Initial public release.
 
 ### Added
 
-- Rust workspace with `sanqi-core`, `sanqi-engine`, `sanqi-render`, `sanqi-cli`, and `sanqi-python`
-- Sanqi position, move, and game modeling in Rust
+- Rust workspace with `xieqi-core`, `xieqi-engine`, `xieqi-render`, `xieqi-cli`, and `xieqi-python`
+- Xieqi position, move, and game modeling in Rust
 - legal move generation, parsing, validation, apply/undo, and outcome detection
 - search engine with iterative deepening, transposition table, quiescence search, and diagnostics
 - ASCII and SVG board rendering with highlighted moves and pivots
 - Python bindings via `pyo3`
 - CLI commands for play, analysis, benchmarking, movetext import/export, and SVG output
-- PGN-like movetext support for Sanqi games
+- PGN-like movetext support for Xieqi games
 - CI and release workflows for `crates.io` and PyPI

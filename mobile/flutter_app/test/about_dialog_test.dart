@@ -23,7 +23,7 @@ Future<void> openTestDialog(
 }) async {
   showDialog<void>(
     context: tester.element(find.byType(GameScreen)),
-    builder: (_) => SanqiAboutDialog(buildInfo: buildInfo, openLink: openLink),
+    builder: (_) => XieqiAboutDialog(buildInfo: buildInfo, openLink: openLink),
   );
   await tester.pumpAndSettle();
 }
@@ -41,20 +41,20 @@ void main() {
             ..current = snapshot(selected: 0, preview: true);
           final l = lookupAppLocalizations(Locale(language.code));
           await tester.pumpWidget(
-            SanqiApp(createService: () async => service, store: store),
+            XieqiApp(createService: () async => service, store: store),
           );
           await tester.pumpAndSettle();
-          final view = tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view;
+          final view = tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view;
           await tester.tap(find.text(l.about));
           await tester.pumpAndSettle();
-          expect(find.byType(SanqiAboutDialog), findsOneWidget);
+          expect(find.byType(XieqiAboutDialog), findsOneWidget);
           expect(find.text(l.aboutTitle), findsOneWidget);
           expect(find.text(l.pronunciation), findsOneWidget);
           expect(find.text(l.slogan), findsOneWidget);
           expect(find.text(l.author), findsOneWidget);
           expect(l.author, contains('Oliver A Rübenacker'));
           if (language == AppLanguage.english) {
-            expect(l.pronunciation, contains('sun chee'));
+            expect(l.pronunciation, contains('shyeh chee'));
           }
           expect(
             find.byKey(const Key('about-rules')).hitTestable(),
@@ -70,7 +70,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(service.calls, isEmpty);
           expect(
-            tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view,
+            tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view,
             same(view),
           );
           expect(
@@ -95,7 +95,7 @@ void main() {
           await tester.binding.setSurfaceSize(const Size(800, 1200));
           final l = lookupAppLocalizations(Locale(language.code));
           await tester.pumpWidget(
-            SanqiApp(
+            XieqiApp(
               createService: () async => FakeService(),
               store: LanguageStore()..code = language.code,
             ),
@@ -155,7 +155,7 @@ void main() {
         final opened = <Uri>[];
         final l = lookupAppLocalizations(Locale(language.code));
         await tester.pumpWidget(
-          SanqiApp(
+          XieqiApp(
             createService: () async => FakeService(),
             store: LanguageStore()..code = language.code,
           ),
@@ -185,8 +185,8 @@ void main() {
           await tester.pumpAndSettle();
         }
         expect(opened.map((uri) => uri.toString()), [
-          'https://github.com/curoli/sanqi/blob/main/docs/rules/sanqi-${language.code}.md',
-          'https://github.com/curoli/sanqi',
+          'https://github.com/curoli/xieqi/blob/main/docs/rules/xieqi-${language.code}.md',
+          'https://github.com/curoli/xieqi',
         ]);
         await tester.tap(find.byTooltip(l.close));
         await tester.pumpAndSettle();
@@ -200,7 +200,7 @@ void main() {
     (tester) async {
       for (final throws in [false, true]) {
         await tester.pumpWidget(
-          SanqiApp(
+          XieqiApp(
             createService: () async => FakeService(),
             store: MemoryStore(),
           ),
@@ -235,7 +235,7 @@ void main() {
         );
         expect(
           find.byWidgetPredicate(
-            (widget) => widget is SelectableText && widget.data == 'https://github.com/curoli/sanqi/blob/main/docs/rules/sanqi-en.md',
+            (widget) => widget is SelectableText && widget.data == 'https://github.com/curoli/xieqi/blob/main/docs/rules/xieqi-en.md',
           ),
           findsOneWidget,
         );
@@ -249,7 +249,7 @@ void main() {
     final service = PendingComputerService();
     final store = LanguageStore()..mode = 'Black';
     await tester.pumpWidget(
-      SanqiApp(createService: () async => service, store: store),
+      XieqiApp(createService: () async => service, store: store),
     );
     await tester.pumpAndSettle();
     expect(service.searches, 1);
@@ -257,12 +257,12 @@ void main() {
     await tester.pumpAndSettle();
     service.reply.complete(snapshot(played: true, humanColor: 'Black'));
     await tester.pumpAndSettle();
-    expect(find.byType(SanqiAboutDialog), findsOneWidget);
+    expect(find.byType(XieqiAboutDialog), findsOneWidget);
     expect(store.text, '1. a1-b3');
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Black to move'), findsOneWidget);
-    expect(tester.widget<SanqiBoard>(find.byType(SanqiBoard)).enabled, isTrue);
+    expect(tester.widget<XieqiBoard>(find.byType(XieqiBoard)).enabled, isTrue);
     expect(service.searches, 1);
   });
 }

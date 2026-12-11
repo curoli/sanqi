@@ -1,0 +1,21 @@
+[package]
+name = "xieqi-mobile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Rust-owned mobile game sessions for the Xieqi Flutter application"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+xieqi-core = { version = "0.1.2", path = "../xieqi-core" }
+xieqi-engine = { version = "0.1.2", path = "../xieqi-engine" }
+xieqi-render = { version = "0.1.2", path = "../xieqi-render" }
+
+[lints]
+workspace = true

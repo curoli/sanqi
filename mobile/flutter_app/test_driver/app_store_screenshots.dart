@@ -28,13 +28,13 @@ const _scenes = {
 
 Future<void> main() async {
   final env = Platform.environment;
-  final output = Directory(env['SANQI_SCREENSHOT_OUTPUT']!);
-  final width = int.parse(env['SANQI_SCREENSHOT_WIDTH']!);
-  final height = int.parse(env['SANQI_SCREENSHOT_HEIGHT']!);
-  final localeArg = env['SANQI_SCREENSHOT_LOCALES'] ?? '';
+  final output = Directory(env['XIEQI_SCREENSHOT_OUTPUT']!);
+  final width = int.parse(env['XIEQI_SCREENSHOT_WIDTH']!);
+  final height = int.parse(env['XIEQI_SCREENSHOT_HEIGHT']!);
+  final localeArg = env['XIEQI_SCREENSHOT_LOCALES'] ?? '';
   final locales = localeArg.isEmpty ? _locales : localeArg.split(',').toSet();
   if (!_locales.containsAll(locales)) {
-    throw ArgumentError.value(localeArg, 'SANQI_SCREENSHOT_LOCALES');
+    throw ArgumentError.value(localeArg, 'XIEQI_SCREENSHOT_LOCALES');
   }
   final expected = {
     for (final locale in locales)

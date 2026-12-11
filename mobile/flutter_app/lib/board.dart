@@ -32,8 +32,8 @@ final _lastMovePattern = RegExp(r'\b([a-h])([1-8])-([a-h])([1-8])$');
   return (square(1, 2), square(3, 4));
 }
 
-class SanqiBoard extends StatelessWidget {
-  const SanqiBoard({
+class XieqiBoard extends StatelessWidget {
+  const XieqiBoard({
     super.key,
     required this.view,
     required this.onTap,

@@ -1,22 +1,22 @@
-# <img src="mobile/flutter_app/assets/branding/sanqi-logo.svg" alt="Sanqi logo" width="40" height="40"> Sanqi
+# <img src="mobile/flutter_app/assets/branding/xieqi-logo.svg" alt="Xieqi logo" width="40" height="40"> Xieqi
 
-Sanqi (三棋, Sānqí) board game engine.
+Xieqi (协棋, Xiéqí) board game engine.
 
-Here are the rules of Sanqi in 
-[English 🇬🇧](docs/rules/sanqi-en.md),
-[German 🇩🇪](docs/rules/sanqi-de.md),
-[Indonesian 🇮🇩](docs/rules/sanqi-id.md),
-[Arabic 🇸🇦](docs/rules/sanqi-ar.md),
-[Chinese 🇨🇳](docs/rules/sanqi-zh.md),
-[Spanish 🇪🇸](docs/rules/sanqi-es.md),
-[Turkish 🇹🇷](docs/rules/sanqi-tr.md),
-[Hindi 🇮🇳](docs/rules/sanqi-hi.md),
-[French 🇫🇷](docs/rules/sanqi-fr.md),
-[Bengali 🇧🇩](docs/rules/sanqi-bn.md),
-[Portuguese 🇵🇹](docs/rules/sanqi-pt.md),
-[Urdu 🇵🇰](docs/rules/sanqi-ur.md),
-[Russian 🇷🇺](docs/rules/sanqi-ru.md), and
-[Japanese 🇯🇵](docs/rules/sanqi-ja.md).
+Here are the rules of Xieqi in
+[English 🇬🇧](docs/rules/xieqi-en.md),
+[German 🇩🇪](docs/rules/xieqi-de.md),
+[Indonesian 🇮🇩](docs/rules/xieqi-id.md),
+[Arabic 🇸🇦](docs/rules/xieqi-ar.md),
+[Chinese 🇨🇳](docs/rules/xieqi-zh.md),
+[Spanish 🇪🇸](docs/rules/xieqi-es.md),
+[Turkish 🇹🇷](docs/rules/xieqi-tr.md),
+[Hindi 🇮🇳](docs/rules/xieqi-hi.md),
+[French 🇫🇷](docs/rules/xieqi-fr.md),
+[Bengali 🇧🇩](docs/rules/xieqi-bn.md),
+[Portuguese 🇵🇹](docs/rules/xieqi-pt.md),
+[Urdu 🇵🇰](docs/rules/xieqi-ur.md),
+[Russian 🇷🇺](docs/rules/xieqi-ru.md), and
+[Japanese 🇯🇵](docs/rules/xieqi-ja.md).
 
 The mobile app supports these fourteen interface languages through its flag selector.
 
@@ -57,24 +57,24 @@ Android/Linux and iOS/macOS instructions.
 
 ### Command line
 
-You can play Sanqi from the command line with the Rust CLI:
+You can play Xieqi from the command line with the Rust CLI:
 
 ```bash
-cargo run --release -p sanqi-cli -- play
+cargo run --release -p xieqi-cli -- play
 ```
 
 For repeated use, you can also install the CLI:
 
 ```bash
-cargo install --path crates/sanqi-cli --locked
-sanqi play
+cargo install --path crates/xieqi-cli --locked
+xieqi play
 ```
 
 Examples:
 
 ```bash
-cargo run --release -p sanqi-cli -- play normal human machine
-cargo run --release -p sanqi-cli -- play think machine machine
+cargo run --release -p xieqi-cli -- play normal human machine
+cargo run --release -p xieqi-cli -- play think machine machine
 ```
 
 This starts an interactive game. Moves use the format `a1-b3`.
@@ -88,7 +88,7 @@ Game scores can also be written in a simple PGN-like movetext:
 You can format a move list as movetext with:
 
 ```bash
-cargo run --release -p sanqi-cli -- record h1-d3 h8-d6 a1-d4
+cargo run --release -p xieqi-cli -- record h1-d3 h8-d6 a1-d4
 ```
 
 Useful commands inside the CLI:
@@ -101,9 +101,9 @@ Useful commands inside the CLI:
 You can also access the engine from Python:
 
 ```python
-import sanqi_python as sanqi
+import xieqi_python as xieqi
 
-position = sanqi.Position.initial()
+position = xieqi.Position.initial()
 print(position.ascii_board())
 print(position.legal_moves())
 
@@ -113,15 +113,15 @@ if move is not None:
     print(position.ascii_board())
 ```
 
-For more details, see [crates/sanqi-cli/README.md](crates/sanqi-cli/README.md) and
-[crates/sanqi-python/README.md](crates/sanqi-python/README.md).
+For more details, see [crates/xieqi-cli/README.md](crates/xieqi-cli/README.md) and
+[crates/xieqi-python/README.md](crates/xieqi-python/README.md).
 
 ## Releasing
 
 Tag pushes like `v0.1.2` trigger release workflows for:
 
-- `sanqi-core`, `sanqi-engine`, and `sanqi-render` on `crates.io`
-- `sanqi-python` on PyPI
+- `xieqi-core`, `xieqi-engine`, and `xieqi-render` on `crates.io`
+- `xieqi-python` on PyPI
 
 Before the first release, configure:
 

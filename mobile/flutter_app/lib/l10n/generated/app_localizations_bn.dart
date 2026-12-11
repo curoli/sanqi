@@ -17,7 +17,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get language => 'ভাষা';
 
   @override
-  String get logoLabel => 'Sanqi-এর লোগো';
+  String get logoLabel => 'Xieqi-এর লোগো';
 
   @override
   String get humanHuman => 'মানুষ বনাম মানুষ';
@@ -117,7 +117,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String openError(String error) {
-    return 'Sanqi খোলা যায়নি: $error';
+    return 'Xieqi খোলা যায়নি: $error';
   }
 
   @override
@@ -149,10 +149,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get about => 'পরিচিতি';
 
   @override
-  String get aboutTitle => 'Sanqi সম্পর্কে';
+  String get aboutTitle => 'Xieqi সম্পর্কে';
 
   @override
-  String get pronunciation => 'উচ্চারণ প্রায় “সান চি” (Sānqí)।';
+  String get pronunciation => 'উচ্চারণ প্রায় “শ্যিয়ে চি” (Xiéqí)।';
 
   @override
   String get slogan => 'যে বোর্ড গেমে ঘুঁটিগুলোকে একসঙ্গে কাজ করতে হয়।';

@@ -20,8 +20,8 @@ if [[ -e "$output" ]]; then
   exit 1
 fi
 mkdir -p -- "$output"
-SANQI_SCREENSHOT_OUTPUT="$(cd -- "$output" && pwd)"
-export SANQI_SCREENSHOT_OUTPUT
+XIEQI_SCREENSHOT_OUTPUT="$(cd -- "$output" && pwd)"
+export XIEQI_SCREENSHOT_OUTPUT
 
 # Keep the screen on during the build as well as the capture. A USB-connected
 # device may report either USB or AC charging, depending on the charger.
@@ -62,4 +62,4 @@ flutter drive --debug -d "$serial" \
   --driver=test_driver/play_store_screenshots.dart \
   --target=integration_test/play_store_screenshots.dart
 
-echo "Screenshots saved to $SANQI_SCREENSHOT_OUTPUT"
+echo "Screenshots saved to $XIEQI_SCREENSHOT_OUTPUT"

@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "language": "Language",
-  "logoLabel": "Sanqi logo",
+  "logoLabel": "Xieqi logo",
   "humanHuman": "Human vs Human",
   "humanComputer": "Human vs Computer",
   "computerHuman": "Computer vs human",
@@ -49,7 +49,7 @@
       }
     }
   },
-  "openError": "Could not open Sanqi: {error}",
+  "openError": "Could not open Xieqi: {error}",
   "@openError": {
     "placeholders": {
       "error": {
@@ -101,8 +101,8 @@
     }
   },
   "about": "About",
-  "aboutTitle": "About Sanqi",
-  "pronunciation": "Pronounced “sun chee” (Sānqí).",
+  "aboutTitle": "About Xieqi",
+  "pronunciation": "Pronounced “shyeh chee” (Xiéqí).",
   "slogan": "The board game where pieces must work together.",
   "author": "Written by Oliver A Rübenacker.",
   "buildDate": "Build date (UTC)",

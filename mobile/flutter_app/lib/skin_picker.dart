@@ -170,7 +170,7 @@ class _SkinPickerState extends State<SkinPicker> {
             ),
             TextButton.icon(
               onPressed: () =>
-                  showLicensePage(context: context, applicationName: 'Sanqi'),
+                  showLicensePage(context: context, applicationName: 'Xieqi'),
               icon: const Icon(Icons.font_download_outlined),
               label: Text(l.fontLicenses),
             ),

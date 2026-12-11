@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Play Console uses regional tags for some of Sanqi's language-only locales.
+// Play Console uses regional tags for some of Xieqi's language-only locales.
 String _playTag(AppLanguage language) => switch (language) {
   AppLanguage.english => 'en-US',
   AppLanguage.german => 'de-DE',
@@ -111,7 +111,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   final requestedLocales = const String.fromEnvironment(
-    'SANQI_SCREENSHOT_LOCALES',
+    'XIEQI_SCREENSHOT_LOCALES',
   );
   final localeFilter = requestedLocales.split(',').toSet();
 
@@ -132,12 +132,12 @@ void main() {
           final game = await createGame();
           try {
             await tester.pumpWidget(
-              SanqiApp(
+              XieqiApp(
                 createService: () async => RustGameService(game),
                 store: _ScreenshotStore(language, scene),
               ),
             );
-            final board = find.byType(SanqiBoard);
+            final board = find.byType(XieqiBoard);
             // Rust bridge calls complete asynchronously on a physical device.
             for (var attempt = 0; attempt < 120; attempt++) {
               await tester.pump(const Duration(milliseconds: 50));
@@ -151,19 +151,19 @@ void main() {
             final strings = AppLocalizations.of(context)!;
             expect(Localizations.localeOf(context).languageCode, language.code);
             expect(AppSkin.of(context), scene.skin);
-            final view = tester.widget<SanqiBoard>(board).view;
+            final view = tester.widget<XieqiBoard>(board).view;
             expect(view.movetext, scene.record ?? '');
             expect(view.computerTurn, isFalse);
             if (scene == _Scene.example) {
               await tester.tap(find.text(strings.exampleMove));
               for (var attempt = 0; attempt < 120; attempt++) {
                 await tester.pump(const Duration(milliseconds: 50));
-                if (tester.widget<SanqiBoard>(board).view.inspectedMove !=
+                if (tester.widget<XieqiBoard>(board).view.inspectedMove !=
                     null) {
                   break;
                 }
               }
-              final preview = tester.widget<SanqiBoard>(board).view;
+              final preview = tester.widget<XieqiBoard>(board).view;
               expect(preview.inspectedMove, isNotNull);
               expect(preview.supports, isNotEmpty);
             }

@@ -17,7 +17,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
-  String get logoLabel => 'Logotipo de Sanqi';
+  String get logoLabel => 'Logotipo de Xieqi';
 
   @override
   String get humanHuman => 'Humano contra humano';
@@ -125,7 +125,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String openError(String error) {
-    return 'No se pudo abrir Sanqi: $error';
+    return 'No se pudo abrir Xieqi: $error';
   }
 
   @override
@@ -157,10 +157,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get about => 'Acerca de';
 
   @override
-  String get aboutTitle => 'Acerca de Sanqi';
+  String get aboutTitle => 'Acerca de Xieqi';
 
   @override
-  String get pronunciation => 'Se pronuncia aproximadamente «san chi» (Sānqí).';
+  String get pronunciation => 'Se pronuncia aproximadamente «shie chi» (Xiéqí).';
 
   @override
   String get slogan =>

@@ -106,7 +106,7 @@ abstract class GameStore {
 }
 
 class PreferenceGameStore extends GameStore {
-  static const _feedbackKey = 'sanqi.moveFeedback.v1';
+  static const _feedbackKey = 'xieqi.moveFeedback.v1';
 
   @override
   Future<MoveFeedback> loadMoveFeedback() async {
@@ -121,7 +121,7 @@ class PreferenceGameStore extends GameStore {
   Future<void> saveMoveFeedback(MoveFeedback mode) =>
       SharedPreferencesAsync().setString(_feedbackKey, mode.name);
 
-  static const strengthKey = 'sanqi.computerStrength.v1';
+  static const strengthKey = 'xieqi.computerStrength.v1';
 
   @override
   Future<ComputerStrength> loadStrength() async {
@@ -136,29 +136,29 @@ class PreferenceGameStore extends GameStore {
   Future<void> saveStrength(ComputerStrength strength) =>
       SharedPreferencesAsync().setString(strengthKey, strength.name);
 
-  static const skinKey = 'sanqi.skin.v1';
+  static const skinKey = 'xieqi.skin.v1';
   @override
   Future<String?> loadSkin() => SharedPreferencesAsync().getString(skinKey);
   @override
   Future<void> saveSkin(String id) =>
       SharedPreferencesAsync().setString(skinKey, id);
-  static const languageKey = 'sanqi.language.v1';
+  static const languageKey = 'xieqi.language.v1';
   @override
   Future<String?> loadLanguage() =>
       SharedPreferencesAsync().getString(languageKey);
   @override
   Future<void> saveLanguage(String code) =>
       SharedPreferencesAsync().setString(languageKey, code);
-  static const storageKey = 'sanqi.movetext.v1';
+  static const storageKey = 'xieqi.movetext.v1';
   @override
   Future<String?> loadHumanColor() =>
-      SharedPreferencesAsync().getString('sanqi.humanColor.v1');
+      SharedPreferencesAsync().getString('xieqi.humanColor.v1');
   @override
   Future<void> saveHumanColor(String? color) async {
     if (color == null) {
-      await SharedPreferencesAsync().remove('sanqi.humanColor.v1');
+      await SharedPreferencesAsync().remove('xieqi.humanColor.v1');
     } else {
-      await SharedPreferencesAsync().setString('sanqi.humanColor.v1', color);
+      await SharedPreferencesAsync().setString('xieqi.humanColor.v1', color);
     }
   }
 

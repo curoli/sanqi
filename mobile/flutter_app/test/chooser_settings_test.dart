@@ -33,12 +33,24 @@ void main() {
       'bad',
       '{}',
       '[]',
+      '{"xieqiSettings":2,"language":"en","skin":"linen"}',
       '{"sanqiSettings":2,"language":"en","skin":"linen"}',
-      '{"sanqiSettings":1,"language":"xx","skin":"linen"}',
-      '{"sanqiSettings":1,"language":"en","skin":3}',
+      '{"xieqiSettings":2,"sanqiSettings":1,"language":"en","skin":"linen"}',
+      '{"xieqiSettings":1,"language":"xx","skin":"linen"}',
+      '{"xieqiSettings":1,"language":"en","skin":3}',
     ]) {
       expect(() => SettingsBackup.decode(bad), throwsFormatException);
     }
+  });
+
+  test('restores a pre-rename settings backup', () {
+    final backup = SettingsBackup.decode(
+      '{"sanqiSettings":1,"language":"de","skin":"sakura"}',
+    );
+    expect(backup.language, AppLanguage.german);
+    expect(backup.skin, AppSkin.sakura);
+    expect(backup.encode(), contains('"xieqiSettings": 1'));
+    expect(backup.encode(), isNot(contains('sanqiSettings')));
   });
 
   testWidgets('both choosers indicate and scroll choices above and below', (
@@ -55,7 +67,7 @@ void main() {
             ..code = language.code
             ..skin = 'blueprint';
           await tester.pumpWidget(
-            SanqiApp(createService: () async => FakeService(), store: store),
+            XieqiApp(createService: () async => FakeService(), store: store),
           );
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(Key(selector)));
@@ -117,7 +129,7 @@ void main() {
         ..code = 'ur'
         ..skin = 'aurora';
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: original),
+        XieqiApp(createService: () async => FakeService(), store: original),
       );
       await tester.pumpAndSettle();
       final urdu = lookupAppLocalizations(const Locale('ur'));
@@ -130,7 +142,7 @@ void main() {
       final fresh = SkinStore()..text = '1. a1-b3';
       final service = FakeService();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => service, store: fresh),
+        XieqiApp(createService: () async => service, store: fresh),
       );
       await tester.pumpAndSettle();
       final calls = service.calls.toList();
@@ -149,7 +161,7 @@ void main() {
       expect(find.byType(SettingsBackupDialog), findsNothing);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: fresh),
+        XieqiApp(createService: () async => FakeService(), store: fresh),
       );
       await tester.pumpAndSettle();
       expect(currentSkin(tester), AppSkin.aurora);
@@ -162,7 +174,7 @@ void main() {
   ) async {
     final store = SkinStore();
     await tester.pumpWidget(
-      SanqiApp(createService: () async => FakeService(), store: store),
+      XieqiApp(createService: () async => FakeService(), store: store),
     );
     await tester.pumpAndSettle();
     await openBackup(tester, 'Back up settings');

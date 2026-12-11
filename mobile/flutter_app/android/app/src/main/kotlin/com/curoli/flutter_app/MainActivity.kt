@@ -12,7 +12,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.curoli.sanqi/move_feedback")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ai.fiverays.xieqi/move_feedback")
             .setMethodCallHandler { call, result ->
                 val clip = when (call.method) {
                     "move" -> "move.wav"

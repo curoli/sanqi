@@ -34,16 +34,16 @@ board = (
     '<g clip-path="url(#board)">'
     '<path fill="#f5e6c8" d="M12 12h488v488H12z"/>'
     '<path fill="#a06b3b" d="M256 12h244v244H256zM12 256h244v244H12z"/>'
-    + character("三", 134, 134, "#1f1f1f")
+    + character("协", 134, 134, "#1f1f1f")
     + character("棋", 378, 134, "#fffdf7")
     + '<circle cx="134" cy="378" r="76.25" fill="#fffdf7" stroke="#56452f" stroke-width="11.4375"/>'
     '<circle cx="378" cy="378" r="76.25" fill="#1f1f1f" stroke="#f2eadb" stroke-width="11.4375"/>'
     '</g><rect x="12" y="12" width="488" height="488" rx="24" fill="none" stroke="#56452f" stroke-width="8"/>'
 )
-logo = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Sanqi: 三棋 and two game pieces on four alternating squares</title>{board}</svg>\n'
-(assets / "sanqi-logo.svg").write_text(logo)
+logo = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Xieqi: 协棋 and two game pieces on four alternating squares</title>{board}</svg>\n'
+(assets / "xieqi-logo.svg").write_text(logo)
 icon = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#f5e6c8"/><g transform="translate(84 84) scale(0.671875)">{board}</g></svg>\n'
-(assets / "sanqi-app-icon.svg").write_text(icon)
+(assets / "xieqi-app-icon.svg").write_text(icon)
 
 
 def export(source, output, size):
@@ -53,16 +53,16 @@ def export(source, output, size):
         f"--export-filename={output}", f"--export-width={size}",
         f"--export-height={size}",
     ], check=True, stdout=subprocess.DEVNULL)
-    if source.name == "sanqi-app-icon.svg":
+    if source.name == "xieqi-app-icon.svg":
         subprocess.run(["magick", str(output), "-alpha", "off", f"PNG24:{output}"], check=True)
 
 
-export(assets / "sanqi-logo.svg", assets / "sanqi-logo.png", 1024)
-export(assets / "sanqi-app-icon.svg", assets / "sanqi-app-icon.png", 1024)
+export(assets / "xieqi-logo.svg", assets / "xieqi-logo.png", 1024)
+export(assets / "xieqi-app-icon.svg", assets / "xieqi-app-icon.png", 1024)
 subprocess.run([
-    "magick", str(assets / "sanqi-app-icon.png"), "-resize", "512x512",
+    "magick", str(assets / "xieqi-app-icon.png"), "-resize", "512x512",
     "-colorspace", "sRGB", "-alpha", "on", "-depth", "8",
-    f'PNG32:{assets / "sanqi-google-play-icon.png"}',
+    f'PNG32:{assets / "xieqi-google-play-icon.png"}',
 ], check=True)
 # Use outlined letters so the badge is independent of installed fonts.
 dev_badge = (
@@ -74,17 +74,17 @@ dev_badge = (
 )
 dev_icon = icon.replace("</svg>", dev_badge + "</svg>")
 for density, size in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
-    export(assets / "sanqi-app-icon.svg", root / f"mobile/flutter_app/android/app/src/main/res/mipmap-{density}/ic_launcher.png", size)
-    export(assets / "sanqi-logo.svg", root / f"mobile/flutter_app/android/app/src/main/res/mipmap-{density}/launch_logo.png", size * 3)
+    export(assets / "xieqi-app-icon.svg", root / f"mobile/flutter_app/android/app/src/main/res/mipmap-{density}/ic_launcher.png", size)
+    export(assets / "xieqi-logo.svg", root / f"mobile/flutter_app/android/app/src/main/res/mipmap-{density}/launch_logo.png", size * 3)
     with tempfile.TemporaryDirectory() as temp:
-        source = Path(temp) / "sanqi-app-icon.svg"
+        source = Path(temp) / "xieqi-app-icon.svg"
         source.write_text(dev_icon)
         output = root / f"mobile/flutter_app/android/app/src/debug/res/mipmap-{density}/ic_launcher.png"
         export(source, output, size)
 catalog = root / "mobile/flutter_app/ios/Runner/Assets.xcassets/AppIcon.appiconset"
 for entry in json.loads((catalog / "Contents.json").read_text())["images"]:
     size = round(float(entry["size"].split("x")[0]) * float(entry["scale"].removesuffix("x")))
-    export(assets / "sanqi-app-icon.svg", catalog / entry["filename"], size)
+    export(assets / "xieqi-app-icon.svg", catalog / entry["filename"], size)
 launch = root / "mobile/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset"
 for suffix, size in [("", 168), ("@2x", 336), ("@3x", 504)]:
-    export(assets / "sanqi-logo.svg", launch / f"LaunchImage{suffix}.png", size)
+    export(assets / "xieqi-logo.svg", launch / f"LaunchImage{suffix}.png", size)

@@ -2,7 +2,7 @@
 
 The [iOS release workflow](../../../.github/workflows/ios-release.yml) uses a
 GitHub-hosted Mac to build and sign an IPA for the App Store Connect app with
-bundle ID `com.curoli.sanqi`. You can configure and run it from Linux.
+bundle ID `ai.fiverays.xieqi`. You can configure and run it from Linux.
 
 ## Set up signing
 
@@ -27,15 +27,17 @@ bundle ID `com.curoli.sanqi`. You can configure and run it from Linux.
    ```
 
 2. Create and download an [App Store Connect provisioning profile](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile)
-   for `com.curoli.sanqi` using the same distribution certificate. Save it as
-   `Sanqi.mobileprovision`.
+   for `ai.fiverays.xieqi` using the same distribution certificate. Save it as
+   `Xieqi.mobileprovision`.
 3. In the GitHub repository, create an Actions environment named `ios-release`.
    Under **Deployment branches and tags**, restrict it to `main`. Store the
-   signing assets as environment secrets. With GitHub CLI on Linux:
+   signing assets as environment secrets. The existing distribution certificate
+   and its password can be reused; the new bundle ID requires a fresh profile.
+   With GitHub CLI on Linux:
 
    ```bash
    base64 -w0 distribution.p12 | gh secret set --env ios-release SANQI_IOS_CERTIFICATE_BASE64
-   base64 -w0 Sanqi.mobileprovision | gh secret set --env ios-release SANQI_IOS_PROFILE_BASE64
+   base64 -w0 Xieqi.mobileprovision | gh secret set --env ios-release XIEQI_IOS_PROFILE_BASE64
    gh secret set --env ios-release SANQI_IOS_CERTIFICATE_PASSWORD
    ```
 
@@ -48,7 +50,8 @@ bundle ID `com.curoli.sanqi`. You can configure and run it from Linux.
 In App Store Connect, create a [team API key](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api)
 under **Users and Access → Integrations → App Store Connect API**. The
 **Developer** role can upload builds. Download the `.p8` file and note the Key
-ID and Issuer ID. Add these environment secrets before enabling upload:
+ID and Issuer ID. If an existing team key already has access, you can reuse it.
+The workflow keeps these environment secret names:
 
 ```bash
 gh secret set --env ios-release SANQI_ASC_KEY_ID
@@ -61,7 +64,7 @@ base64 -w0 AuthKey_YOUR_KEY_ID.p8 | gh secret set --env ios-release SANQI_ASC_KE
 In GitHub, open **Actions → iOS release → Run workflow** on `main`. Enter a
 positive build number higher than any already uploaded for this version.
 Leave **Upload the signed IPA to App Store Connect** unchecked on the first run
-to verify signing. Download the IPA from the **sanqi-ios-release** artifact on
+to verify signing. Download the IPA from the **xieqi-ios-release** artifact on
 the run page.
 
 When ready, run again with upload checked. You can reuse the build number if

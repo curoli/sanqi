@@ -46,13 +46,13 @@ jobs:
           cache: true
       - name: Boot the Apple simulator
         env:
-          SANQI_SIMULATOR: ${{ matrix.simulator }}
+          XIEQI_SIMULATOR: ${{ matrix.simulator }}
         run: |
           xcodebuild -version
           xcrun simctl list devices booted
           udid="$(xcrun simctl list devices available -j | python3 -c '
           import json, os, sys
-          wanted = os.environ["SANQI_SIMULATOR"]
+          wanted = os.environ["XIEQI_SIMULATOR"]
           runtimes = json.load(sys.stdin)["devices"]
           ios = (key for key in runtimes if ".iOS-" in key)
           for runtime in sorted(ios, key=lambda x: tuple(map(int, x.split(".iOS-")[1].split("-"))), reverse=True):
@@ -64,22 +64,22 @@ jobs:
           ')"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
-          echo "SANQI_SIMULATOR_ID=$udid" >> "$GITHUB_ENV"
+          echo "XIEQI_SIMULATOR_ID=$udid" >> "$GITHUB_ENV"
       - name: Capture the four localized gameplay scenes
         working-directory: mobile/flutter_app
         env:
-          SANQI_SCREENSHOT_OUTPUT: ${{ runner.temp }}/sanqi-${{ matrix.group }}
-          SANQI_SCREENSHOT_WIDTH: ${{ matrix.width }}
-          SANQI_SCREENSHOT_HEIGHT: ${{ matrix.height }}
-          SANQI_SCREENSHOT_LOCALES: ${{ matrix.locales }}
+          XIEQI_SCREENSHOT_OUTPUT: ${{ runner.temp }}/xieqi-${{ matrix.group }}
+          XIEQI_SCREENSHOT_WIDTH: ${{ matrix.width }}
+          XIEQI_SCREENSHOT_HEIGHT: ${{ matrix.height }}
+          XIEQI_SCREENSHOT_LOCALES: ${{ matrix.locales }}
         run: |
           flutter pub get --enforce-lockfile
-          flutter drive --debug -d "$SANQI_SIMULATOR_ID" \
-            --dart-define="SANQI_SCREENSHOT_LOCALES=$SANQI_SCREENSHOT_LOCALES" \
+          flutter drive --debug -d "$XIEQI_SIMULATOR_ID" \
+            --dart-define="XIEQI_SCREENSHOT_LOCALES=$XIEQI_SCREENSHOT_LOCALES" \
             --driver=test_driver/app_store_screenshots.dart \
             --target=integration_test/play_store_screenshots.dart
       - uses: actions/upload-artifact@v7
         with:
-          name: sanqi-app-store-${{ matrix.group }}
-          path: ${{ runner.temp }}/sanqi-${{ matrix.group }}
+          name: xieqi-app-store-${{ matrix.group }}
+          path: ${{ runner.temp }}/xieqi-${{ matrix.group }}
           if-no-files-found: error
