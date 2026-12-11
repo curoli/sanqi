@@ -20,11 +20,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - group: iphone-large
+          # Limit the in-memory Flutter screenshot result per simulator job.
+          - group: iphone-large-a
             simulator: iPhone 17 Pro Max
             width: 1320
             height: 2868
-          # Limit the in-memory Flutter screenshot result on the iPad.
+            locales: en-US,de-DE,id,ar-SA,zh-Hans,es-ES,tr
+          - group: iphone-large-b
+            simulator: iPhone 17 Pro Max
+            width: 1320
+            height: 2868
+            locales: hi,fr-FR,bn-BD,pt-PT,ur-PK,ru,ja
           - group: ipad-13-a
             simulator: iPad Pro 13-inch (M5)
             width: 2064
