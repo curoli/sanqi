@@ -1,0 +1,18 @@
+[package]
+name = "xieqi-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Core rules and data structures for the Xieqi board game"
+readme = "README.md"
+keywords = ["board-game", "engine", "xieqi", "game"]
+categories = ["game-engines"]
+
+[lib]
+name = "xieqi_core"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

@@ -1,6 +1,6 @@
 # Signed Android releases
 
-Sanqi's application ID is `com.curoli.sanqi`. This preparation builds release
+Xieqi's application ID is `ai.fiverays.xieqi`. This preparation builds release
 artifacts; it does not publish them or configure the Play store listing.
 Debug builds remain available without credentials. Release tasks, including
 those reached through aggregate Gradle tasks, fail without all four signing
@@ -13,9 +13,9 @@ Run these commands in your own terminal. Choose passwords when prompted; do not
 put passwords in shell commands, chat, Git, or a pull request.
 
 ```bash
-install -d -m 700 "$HOME/.local/share/sanqi-signing"
+install -d -m 700 "$HOME/.local/share/xieqi-signing"
 (umask 077; keytool -genkeypair -v \
-  -keystore "$HOME/.local/share/sanqi-signing/upload.jks" \
+  -keystore "$HOME/.local/share/xieqi-signing/upload.jks" \
   -storetype JKS -alias upload -keyalg RSA -keysize 2048 -validity 10000)
 ```
 
@@ -30,7 +30,8 @@ roles. Choose Play App Signing when setting up the first Play release.
 
 ## 2. Configure GitHub's private repository secrets
 
-In **Settings → Secrets and variables → Actions → New repository secret**, add:
+In **Settings → Secrets and variables → Actions**, keep or add the following
+repository secrets. The existing secret names are retained after the rename:
 
 | Secret | Value |
 | --- | --- |
@@ -44,8 +45,8 @@ encryption: treat the encoded file as private too. To avoid printing it in a
 terminal or putting it in a tracked file, authenticated GitHub CLI users can run:
 
 ```bash
-base64 -w 0 "$HOME/.local/share/sanqi-signing/upload.jks" |
-  gh secret set SANQI_ANDROID_KEYSTORE_BASE64 --repo curoli/sanqi
+base64 -w 0 "$HOME/.local/share/xieqi-signing/upload.jks" |
+  gh secret set SANQI_ANDROID_KEYSTORE_BASE64 --repo curoli/xieqi
 ```
 
 For the other three secrets, GitHub's web form or `gh secret set NAME` provides
@@ -67,21 +68,21 @@ for arm64, armv7, and x86_64, and verifies 16 KB ELF load alignment for all bund
 in About. Credentials are loaded only for manual builds; the runner's keystore
 is removed even on failure. No Play credentials or automated upload are needed.
 
-Download and extract the **sanqi-android-release** artifact (retained 14 days):
+Download and extract the **xieqi-android-release** artifact (retained 14 days):
 
 - `app-release.aab`: upload to Google Play Console's internal/closed test track.
   An AAB cannot be installed directly on a phone.
 - `app-release.apk`: install directly for a release-mode smoke test.
 
 Pull requests and pushes to `main` also exercise this build using a disposable
-CI key. Their **sanqi-android-signing-check** artifact is for build verification
+CI key. Their **xieqi-android-signing-check** artifact is for build verification
 only; do not submit it to Play or use it for stable device updates. Real signing
 secrets are not passed to PR builds.
 
 ## 4. Test and distribute
 
 Before replacing an existing debug installation, copy its settings backup and
-saved game movetext somewhere outside Sanqi. The release certificate differs
+saved game movetext somewhere outside Xieqi. The release certificate differs
 from the debug certificate, so Android normally requires uninstalling the debug
 app first, which deletes its local data. Restore the backups afterwards.
 
@@ -112,17 +113,17 @@ these variables in your own terminal. Passwords are read without echo and are
 not added to shell history:
 
 ```bash
-export SANQI_ANDROID_KEYSTORE_PATH="$HOME/.local/share/sanqi-signing/upload.jks"
-export SANQI_ANDROID_KEY_ALIAS=upload
-read -r -s -p 'Keystore password: ' SANQI_ANDROID_STORE_PASSWORD; echo
-read -r -s -p 'Key password: ' SANQI_ANDROID_KEY_PASSWORD; echo
-export SANQI_ANDROID_STORE_PASSWORD SANQI_ANDROID_KEY_PASSWORD
+export XIEQI_ANDROID_KEYSTORE_PATH="$HOME/.local/share/xieqi-signing/upload.jks"
+export XIEQI_ANDROID_KEY_ALIAS=upload
+read -r -s -p 'Keystore password: ' XIEQI_ANDROID_STORE_PASSWORD; echo
+read -r -s -p 'Key password: ' XIEQI_ANDROID_KEY_PASSWORD; echo
+export XIEQI_ANDROID_STORE_PASSWORD XIEQI_ANDROID_KEY_PASSWORD
 cd mobile/flutter_app
 flutter pub get --enforce-lockfile
 tool/flutter_with_build_info.sh build appbundle --release --build-number=1
 tool/flutter_with_build_info.sh build apk --release --build-number=1
 python3 tool/verify_android_release.py
-unset SANQI_ANDROID_STORE_PASSWORD SANQI_ANDROID_KEY_PASSWORD
+unset XIEQI_ANDROID_STORE_PASSWORD XIEQI_ANDROID_KEY_PASSWORD
 ```
 
 Use an absolute keystore path. Outputs are under

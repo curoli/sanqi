@@ -1,13 +1,13 @@
-# Releasing Sanqi
+# Releasing Xieqi
 
 This repository publishes:
 
-- `sanqi-core` to `crates.io`
-- `sanqi-engine` to `crates.io`
-- `sanqi-render` to `crates.io`
-- `sanqi-python` to PyPI
+- `xieqi-core` to `crates.io`
+- `xieqi-engine` to `crates.io`
+- `xieqi-render` to `crates.io`
+- `xieqi-python` to PyPI
 
-`sanqi-cli` and the Rust crate `sanqi-python` are marked `publish = false` on
+`xieqi-cli` and the Rust crate `xieqi-python` are marked `publish = false` on
 `crates.io`.
 
 ## One-time setup
@@ -21,9 +21,9 @@ Configure GitHub before the first release:
 
 For the PyPI Trusted Publisher, use values that match the workflow claims:
 
-- PyPI project: `sanqi-python`
+- PyPI project: `xieqi-python`
 - owner: `curoli`
-- repository: `sanqi`
+- repository: `xieqi`
 - workflow file: `.github/workflows/release-python.yml`
 - environment: `pypi`
 
@@ -58,19 +58,19 @@ wheel build, its tests, the source distribution, and the security audit to pass.
 
 The release workflow publishes Rust crates in this order:
 
-1. `sanqi-core`
-2. `sanqi-engine`
-3. `sanqi-render`
+1. `xieqi-core`
+2. `xieqi-engine`
+3. `xieqi-render`
 
-This order matters because `sanqi-engine` and `sanqi-render` depend on
-`sanqi-core`.
+This order matters because `xieqi-engine` and `xieqi-render` depend on
+`xieqi-core`.
 
 ## Cutting a release
 
 After the checks above pass, create and push an annotated tag on the tested commit:
 
 ```bash
-git tag -a v0.1.2 -m "Sanqi 0.1.2"
+git tag -a v0.1.2 -m "Xieqi 0.1.2"
 git push origin v0.1.2
 ```
 

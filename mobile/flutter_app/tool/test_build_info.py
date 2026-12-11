@@ -23,7 +23,7 @@ class BuildInfoTest(unittest.TestCase):
                 "#!/usr/bin/env python3\n"
                 "import json, os, sys\n"
                 "print(json.dumps({'cwd': os.getcwd(), 'args': sys.argv[1:]}))\n"
-                "sys.exit(int(os.environ['SANQI_TEST_EXIT']))\n"
+                "sys.exit(int(os.environ['XIEQI_TEST_EXIT']))\n"
             )
             fake_flutter.chmod(0o755)
             for exit_code in [0, 23]:
@@ -34,7 +34,7 @@ class BuildInfoTest(unittest.TestCase):
                          "--debug", "--dart-define=OTHER=value with spaces"],
                         cwd=temporary,
                         env={**os.environ, "PATH": temporary + os.pathsep + os.environ["PATH"],
-                             "SANQI_TEST_EXIT": str(exit_code)},
+                             "XIEQI_TEST_EXIT": str(exit_code)},
                         capture_output=True, text=True,
                     )
                     after = datetime.datetime.now(datetime.timezone.utc)
@@ -44,8 +44,8 @@ class BuildInfoTest(unittest.TestCase):
                     self.assertEqual(captured["args"][:4], [
                         "build", "apk", "--debug", "--dart-define=OTHER=value with spaces"
                     ])
-                    self.assertEqual(captured["args"][-1], "--dart-define=SANQI_GIT_COMMIT=" + commit)
-                    date = captured["args"][-2].removeprefix("--dart-define=SANQI_BUILD_DATE=")
+                    self.assertEqual(captured["args"][-1], "--dart-define=XIEQI_GIT_COMMIT=" + commit)
+                    date = captured["args"][-2].removeprefix("--dart-define=XIEQI_BUILD_DATE=")
                     built = datetime.datetime.strptime(date, "%Y-%m-%dT%H:%M:%SZ").replace(
                         tzinfo=datetime.timezone.utc
                     )

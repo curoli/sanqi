@@ -12,7 +12,7 @@ void main() {
     () async {
       await RustLib.init(
         externalLibrary: ExternalLibrary.open(
-          '../../target/debug/libsanqi_mobile.so',
+          '../../target/debug/libxieqi_mobile.so',
         ),
       );
       final game = await createGame();

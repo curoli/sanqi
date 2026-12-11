@@ -5,10 +5,10 @@ plugins {
 }
 
 // Release credentials come from the environment, never from source control.
-val uploadStorePath = providers.environmentVariable("SANQI_ANDROID_KEYSTORE_PATH").orNull
-val uploadStorePassword = providers.environmentVariable("SANQI_ANDROID_STORE_PASSWORD").orNull
-val uploadKeyAlias = providers.environmentVariable("SANQI_ANDROID_KEY_ALIAS").orNull
-val uploadKeyPassword = providers.environmentVariable("SANQI_ANDROID_KEY_PASSWORD").orNull
+val uploadStorePath = providers.environmentVariable("XIEQI_ANDROID_KEYSTORE_PATH").orNull
+val uploadStorePassword = providers.environmentVariable("XIEQI_ANDROID_STORE_PASSWORD").orNull
+val uploadKeyAlias = providers.environmentVariable("XIEQI_ANDROID_KEY_ALIAS").orNull
+val uploadKeyPassword = providers.environmentVariable("XIEQI_ANDROID_KEY_PASSWORD").orNull
 val hasUploadSigning = listOf(
     uploadStorePath, uploadStorePassword, uploadKeyAlias, uploadKeyPassword,
 ).all { !it.isNullOrEmpty() }
@@ -16,9 +16,9 @@ val hasUploadSigning = listOf(
 gradle.taskGraph.whenReady {
     if (allTasks.any { it.name.contains("release", ignoreCase = true) } && !hasUploadSigning) {
         throw GradleException(
-            "Release signing requires SANQI_ANDROID_KEYSTORE_PATH, " +
-                "SANQI_ANDROID_STORE_PASSWORD, SANQI_ANDROID_KEY_ALIAS, and " +
-                "SANQI_ANDROID_KEY_PASSWORD. See docs/android-release.md.",
+            "Release signing requires XIEQI_ANDROID_KEYSTORE_PATH, " +
+                "XIEQI_ANDROID_STORE_PASSWORD, XIEQI_ANDROID_KEY_ALIAS, and " +
+                "XIEQI_ANDROID_KEY_PASSWORD. See docs/android-release.md.",
         )
     }
 }
@@ -34,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.curoli.sanqi"
+        applicationId = "ai.fiverays.xieqi"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

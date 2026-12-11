@@ -26,23 +26,23 @@ class ReleaseTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             environment = {
-                "SANQI_ANDROID_KEYSTORE_BASE64": base64.b64encode(b"fake-key").decode(),
-                "SANQI_ANDROID_KEYSTORE_PATH": str(path / "upload.jks"),
-                "SANQI_ANDROID_STORE_PASSWORD": "store password with spaces=$",
-                "SANQI_ANDROID_KEY_ALIAS": "upload",
-                "SANQI_ANDROID_KEY_PASSWORD": "key password with spaces=$",
+                "XIEQI_ANDROID_KEYSTORE_BASE64": base64.b64encode(b"fake-key").decode(),
+                "XIEQI_ANDROID_KEYSTORE_PATH": str(path / "upload.jks"),
+                "XIEQI_ANDROID_STORE_PASSWORD": "store password with spaces=$",
+                "XIEQI_ANDROID_KEY_ALIAS": "upload",
+                "XIEQI_ANDROID_KEY_PASSWORD": "key password with spaces=$",
                 "GITHUB_ENV": str(path / "env"),
             }
-            for bad in ({"SANQI_ANDROID_KEY_ALIAS": ""},
-                        {"SANQI_ANDROID_KEY_PASSWORD": "bad\ninjected=value"},
-                        {"SANQI_ANDROID_KEYSTORE_BASE64": "not-base64!"}):
+            for bad in ({"XIEQI_ANDROID_KEY_ALIAS": ""},
+                        {"XIEQI_ANDROID_KEY_PASSWORD": "bad\ninjected=value"},
+                        {"XIEQI_ANDROID_KEYSTORE_BASE64": "not-base64!"}):
                 with self.assertRaises(ValueError):
                     prepare({**environment, **bad})
                 self.assertFalse((path / "upload.jks").exists())
             prepare(environment)
             self.assertEqual((path / "upload.jks").read_bytes(), b"fake-key")
             self.assertEqual(stat.S_IMODE((path / "upload.jks").stat().st_mode), 0o600)
-            self.assertIn("SANQI_ANDROID_STORE_PASSWORD=store password with spaces=$\n",
+            self.assertIn("XIEQI_ANDROID_STORE_PASSWORD=store password with spaces=$\n",
                           (path / "env").read_text())
             with self.assertRaises(FileExistsError):
                 prepare(environment)
@@ -61,8 +61,8 @@ class ReleaseTest(unittest.TestCase):
                 for missing in (False, True):
                     with zipfile.ZipFile(path, "w") as archive:
                         for abi in ABIS:
-                            for library in ("libsanqi_mobile.so", "libflutter.so", "libapp.so"):
-                                if missing and abi == "arm64-v8a" and library == "libsanqi_mobile.so":
+                            for library in ("libxieqi_mobile.so", "libflutter.so", "libapp.so"):
+                                if missing and abi == "arm64-v8a" and library == "libxieqi_mobile.so":
                                     continue
                                 archive.writestr(f"{prefix}lib/{abi}/{library}", elf())
                     if missing:

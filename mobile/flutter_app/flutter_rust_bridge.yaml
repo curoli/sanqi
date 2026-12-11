@@ -1,4 +1,4 @@
 rust_input: crate::api
-rust_root: ../../crates/sanqi-mobile/
+rust_root: ../../crates/xieqi-mobile/
 dart_output: lib/src/rust
 web: false

@@ -41,7 +41,7 @@ class DelayedSkinStore extends SkinStore {
 }
 
 AppSkin currentSkin(WidgetTester tester) =>
-    AppSkin.of(tester.element(find.byType(SanqiBoard)));
+    AppSkin.of(tester.element(find.byType(XieqiBoard)));
 
 Future<void> chooseSkin(WidgetTester tester, AppSkin skin) async {
   final current = currentSkin(tester);
@@ -75,7 +75,7 @@ void main() {
   ) async {
     registerSkinFontLicenses();
     await tester.pumpWidget(
-      SanqiApp(createService: () async => FakeService(), store: SkinStore()),
+      XieqiApp(createService: () async => FakeService(), store: SkinStore()),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('skin-selector')));
@@ -156,20 +156,20 @@ void main() {
       final service = FakeService()
         ..current = snapshot(selected: 0, preview: true);
       await tester.pumpWidget(
-        SanqiApp(createService: () async => service, store: store),
+        XieqiApp(createService: () async => service, store: store),
       );
       await tester.pumpAndSettle();
-      final view = tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view;
+      final view = tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view;
       for (final skin in AppSkin.values) {
         await chooseSkin(tester, skin);
         expect(currentSkin(tester), skin);
         expect(store.skin, skin.name);
         expect(service.calls, isEmpty);
         expect(
-          tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view,
+          tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view,
           same(view),
         );
-        final theme = Theme.of(tester.element(find.byType(SanqiBoard)));
+        final theme = Theme.of(tester.element(find.byType(XieqiBoard)));
         expect(theme.scaffoldBackgroundColor, skin.background);
         expect(theme.textTheme.bodyMedium!.fontFamily, skin.fontFamily);
         expect(
@@ -197,7 +197,7 @@ void main() {
       expect(store.savedSkins, hasLength(14));
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       expect(currentSkin(tester), AppSkin.aurora);
@@ -214,7 +214,7 @@ void main() {
         final store = SkinStore()..skin = skin.name;
         final service = FakeService();
         await tester.pumpWidget(
-          SanqiApp(createService: () async => service, store: store),
+          XieqiApp(createService: () async => service, store: store),
         );
         await tester.pumpAndSettle();
         expect(currentSkin(tester), skin);
@@ -241,7 +241,7 @@ void main() {
         ..skin = 'blueprint'
         ..code = language.code;
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('skin-selector')));
@@ -268,7 +268,7 @@ void main() {
     final service = PendingComputerService();
     final store = SkinStore()..mode = 'Black';
     await tester.pumpWidget(
-      SanqiApp(createService: () async => service, store: store),
+      XieqiApp(createService: () async => service, store: store),
     );
     await tester.pumpAndSettle();
     await chooseSkin(tester, AppSkin.arcade);
@@ -286,7 +286,7 @@ void main() {
     (tester) async {
       final store = DelayedSkinStore();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       await chooseSkin(tester, AppSkin.mint);
@@ -295,7 +295,7 @@ void main() {
       expect(currentSkin(tester), AppSkin.mint);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
-        SanqiApp(
+        XieqiApp(
           createService: () async => FakeService(),
           store: SkinStore()..skin = 'removed-skin',
         ),
@@ -310,7 +310,7 @@ void main() {
     (tester) async {
       final store = SkinStore()..failSkinWrite = true;
       await tester.pumpWidget(
-        SanqiApp(createService: () async => FakeService(), store: store),
+        XieqiApp(createService: () async => FakeService(), store: store),
       );
       await tester.pumpAndSettle();
       await chooseSkin(tester, AppSkin.sakura);

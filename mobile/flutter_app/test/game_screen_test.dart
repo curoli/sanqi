@@ -213,14 +213,14 @@ void main() {
         final service = FakeService()..current = snapshot(selected: selected);
         final store = MemoryStore();
         await tester.pumpWidget(
-          SanqiApp(createService: () async => service, store: store),
+          XieqiApp(createService: () async => service, store: store),
         );
         await tester.pumpAndSettle();
         expect(find.text('White starts at the bottom.'), findsNothing);
         await tester.tap(find.text('Example move'));
         await tester.pumpAndSettle();
         expect(service.calls, contains('inspect:a1-b3'));
-        final view = tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view;
+        final view = tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view;
         expect(view.inspectedMove, move);
         expect(view.supports, isNotEmpty);
         expect(store.text, '');
@@ -235,7 +235,7 @@ void main() {
       for (final selectFirst in [false, true]) {
         final service = CyclingService();
         await tester.pumpWidget(
-          SanqiApp(createService: () async => service, store: MemoryStore()),
+          XieqiApp(createService: () async => service, store: MemoryStore()),
         );
         await tester.pumpAndSettle();
         if (selectFirst) await tapSquare(tester, 0);
@@ -245,7 +245,7 @@ void main() {
         ]) {
           await tester.tap(find.text('Example move'));
           await tester.pumpAndSettle();
-          final view = tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view;
+          final view = tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view;
           expect(view.inspectedMove, move);
           expect(view.selected, move.from);
           expect(view.supports, isNotEmpty);
@@ -268,7 +268,7 @@ void main() {
     final store = MemoryStore()..mode = 'Computer';
     final service = WatchingService();
     await tester.pumpWidget(
-      SanqiApp(createService: () async => service, store: store),
+      XieqiApp(createService: () async => service, store: store),
     );
     await tester.pumpAndSettle();
     final selector = find.byKey(const Key('computer-strength'));
@@ -303,7 +303,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     final reopened = WatchingService();
     await tester.pumpWidget(
-      SanqiApp(createService: () async => reopened, store: store..text = null),
+      XieqiApp(createService: () async => reopened, store: store..text = null),
     );
     await tester.pumpAndSettle();
     expect(reopened.strengths, [ComputerStrength.expert]);
@@ -318,7 +318,7 @@ void main() {
     final service = WatchingService();
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    const audio = MethodChannel('com.curoli.sanqi/move_feedback');
+    const audio = MethodChannel('ai.fiverays.xieqi/move_feedback');
     final sounds = <String>[];
     var vibrations = 0;
     messenger.setMockMethodCallHandler(audio, (call) async {
@@ -335,7 +335,7 @@ void main() {
     });
 
     await tester.pumpWidget(
-      SanqiApp(createService: () async => service, store: store),
+      XieqiApp(createService: () async => service, store: store),
     );
     await tester.pumpAndSettle();
     final toggle = find.byKey(const Key('move-feedback'));
@@ -379,7 +379,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     store.text = null;
     await tester.pumpWidget(
-      SanqiApp(createService: () async => WatchingService(), store: store),
+      XieqiApp(createService: () async => WatchingService(), store: store),
     );
     await tester.pumpAndSettle();
     expect(find.byTooltip('Move alerts: sound and vibration'), findsOneWidget);
@@ -390,7 +390,7 @@ void main() {
     store.mode = null;
     final local = FakeService()..winnerAfterTap = 'White';
     await tester.pumpWidget(
-      SanqiApp(createService: () async => local, store: store),
+      XieqiApp(createService: () async => local, store: store),
     );
     await tester.pumpAndSettle();
     await tapSquare(tester, 0);
@@ -406,7 +406,7 @@ void main() {
       final service = WatchingService();
       final store = MemoryStore();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => service, store: store),
+        XieqiApp(createService: () async => service, store: store),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('game-mode')));
@@ -461,7 +461,7 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(430, 1100));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
-        SanqiApp(createService: () async => service, store: store),
+        XieqiApp(createService: () async => service, store: store),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('game-mode')));
@@ -483,7 +483,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Black to move'), findsOneWidget);
       expect(
-        tester.widget<SanqiBoard>(find.byType(SanqiBoard)).enabled,
+        tester.widget<XieqiBoard>(find.byType(XieqiBoard)).enabled,
         isTrue,
       );
       expect(find.text('Retry computer move'), findsNothing);
@@ -500,7 +500,7 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(430, 1100));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
-        SanqiApp(createService: () async => service, store: store),
+        XieqiApp(createService: () async => service, store: store),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('game-mode')));
@@ -510,7 +510,7 @@ void main() {
       expect(find.text('Thinking…'), findsOneWidget);
       expect(service.searches, 1);
       expect(
-        tester.widget<SanqiBoard>(find.byType(SanqiBoard)).enabled,
+        tester.widget<XieqiBoard>(find.byType(XieqiBoard)).enabled,
         isFalse,
       );
       await tester.tap(find.byKey(const Key('game-mode')));
@@ -554,7 +554,7 @@ void main() {
       final service = FakeService();
       final store = MemoryStore();
       await tester.pumpWidget(
-        SanqiApp(createService: () async => service, store: store),
+        XieqiApp(createService: () async => service, store: store),
       );
       await tester.pumpAndSettle();
       expect(find.text('White to move'), findsOneWidget);
@@ -587,7 +587,7 @@ void main() {
     final service = FakeService();
     final store = MemoryStore()..text = '1. a1-b3';
     await tester.pumpWidget(
-      SanqiApp(createService: () async => service, store: store),
+      XieqiApp(createService: () async => service, store: store),
     );
     await tester.pumpAndSettle();
     expect(service.calls, contains('restore:1. a1-b3'));
@@ -615,7 +615,7 @@ void main() {
     ]) {
       await tester.binding.setSurfaceSize(size);
       await tester.pumpWidget(
-        SanqiApp(
+        XieqiApp(
           createService: () async => FakeService()
             ..current = snapshot(record: '${'1. a1-b3 h8-d6 ' * 80}81. h1-d3'),
           store: MemoryStore(),
@@ -627,7 +627,7 @@ void main() {
       if (size.width > size.height) {
         expect(board.height, closeTo(size.height - 16, .01));
         expect(find.byType(AppBar), findsNothing);
-        final title = tester.getRect(find.text('Sanqi'));
+        final title = tester.getRect(find.text('Xieqi'));
         final boardRect = tester.getRect(find.byKey(const Key('board')));
         expect(title.left, greaterThan(boardRect.right));
         expect(boardRect.top, closeTo(8, .01));
@@ -635,7 +635,7 @@ void main() {
         expect(board.width, greaterThan(size.width - 70));
         expect(find.byType(AppBar), findsOneWidget);
         expect(
-          tester.getRect(find.text('Sanqi')).bottom,
+          tester.getRect(find.text('Xieqi')).bottom,
           lessThan(tester.getRect(find.byKey(const Key('board'))).top),
         );
       }
@@ -650,7 +650,7 @@ void main() {
       expect(recent.length, lessThan(120));
       await tapSquare(tester, 0);
       expect(
-        tester.widget<SanqiBoard>(find.byType(SanqiBoard)).view.selected,
+        tester.widget<XieqiBoard>(find.byType(XieqiBoard)).view.selected,
         0,
       );
       await tester.tap(find.text('Example move'));

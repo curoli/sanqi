@@ -29,7 +29,7 @@ def verify_elf(data, name):
 def verify_archive(path, prefix):
     with zipfile.ZipFile(path) as archive:
         for abi in ABIS:
-            for library in ("libsanqi_mobile.so", "libflutter.so", "libapp.so"):
+            for library in ("libxieqi_mobile.so", "libflutter.so", "libapp.so"):
                 name = f"{prefix}lib/{abi}/{library}"
                 if name not in archive.namelist():
                     raise ValueError(f"Missing {name} in {path}")
